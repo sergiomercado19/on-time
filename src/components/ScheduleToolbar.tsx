@@ -25,8 +25,14 @@ export function ScheduleToolbar({ name, canDelete, onRename, onDuplicate, onDele
           if (e.key === 'Enter' && !e.nativeEvent.isComposing) e.currentTarget.blur();
         }}
       />
-      <button type="button" className="toolbar__btn" onClick={onDuplicate}>
-        <Icon name="content_copy" /> Duplicate
+      <button
+        type="button"
+        className="toolbar__btn"
+        onClick={onDuplicate}
+        aria-label="Duplicate schedule"
+        title="Duplicate schedule"
+      >
+        <Icon name="content_copy" />
       </button>
       <button
         type="button"
