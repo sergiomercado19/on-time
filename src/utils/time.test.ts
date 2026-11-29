@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { computeStartTimes, findLiveStepIndex, formatDuration, formatTime12, parseHHmm } from './time';
+import { nextStartDate } from './ics';
+
+const step = (id: string, durationMins: number) => ({ id, label: id, durationMins });
+
+describe('computeStartTimes', () => {
+  it('walks bottom-up from the anchor', () => {
+    const result = computeStartTimes('08:00', [step('a', 10), step('b', 20), step('c', 30)]);
+    expect(result.map((s) => formatTime12(s.startMins))).toEqual(['7:00 AM', '7:10 AM', '7:30 AM']);
+  });
+
+  it('rolls back across midnight', () => {
+    const result = computeStartTimes('01:00', [step('wake', 30), step('drive', 60)]);
+    expect(result.map((s) => formatTime12(s.startMins))).toEqual(['11:30 PM', '12:00 AM']);
+  });
+});
+
+describe('findLiveStepIndex', () => {
+  const plan = computeStartTimes('01:00', [step('wake', 30), step('drive', 60)]);
+
+  it('matches [start, nextStart) including across midnight', () => {
+    expect(findLiveStepIndex(plan, parseHHmm('23:45'))).toBe(0);
+    expect(findLiveStepIndex(plan, parseHHmm('00:00'))).toBe(1);
+    expect(findLiveStepIndex(plan, parseHHmm('00:59'))).toBe(1);
+    expect(findLiveStepIndex(plan, parseHHmm('01:00'))).toBe(-1);
+    expect(findLiveStepIndex(plan, parseHHmm('23:29'))).toBe(-1);
+  });
+});
+
+describe('formatDuration', () => {
+  it('formats hours and minutes', () => {
+    expect(formatDuration(75)).toBe('1h 15m');
+    expect(formatDuration(45)).toBe('45m');
+    expect(formatDuration(120)).toBe('2h');
+  });
+});
+
+describe('nextStartDate', () => {
+  it('picks the next future start, even when it falls on the previous calendar day of the anchor', () => {
+    const schedule = { id: 's', name: 'Flight', anchorLabel: 'Board', anchorTime: '01:00', steps: [step('a', 90)] };
+    const now = new Date(2026, 0, 10, 20, 0);
+    const start = nextStartDate(schedule, now);
+    expect([start.getDate(), start.getHours(), start.getMinutes()]).toEqual([10, 23, 30]);
+  });
+});
