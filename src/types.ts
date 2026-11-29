@@ -4,12 +4,6 @@ export interface ActivityStep {
   durationMins: number;
 }
 
-export interface RoutineTemplate {
-  id: string;
-  name: string;
-  steps: Omit<ActivityStep, 'id'>[]; // Generates fresh UUIDs when inserted
-}
-
 export interface ScheduleVersion {
   id: string;
   name: string; // e.g., "8:00 AM Office", "Late Start", "Gym Day"
@@ -21,7 +15,6 @@ export interface ScheduleVersion {
 export interface AppState {
   schedules: ScheduleVersion[];
   activeScheduleId: string;
-  routines: RoutineTemplate[];
 }
 
 export interface ComputedStep extends ActivityStep {

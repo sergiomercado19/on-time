@@ -66,7 +66,6 @@ function SettingsBody({ settings, state, onClose, onChange, onImport, onReset, o
   };
 
   const scheduleCount = state.schedules.length;
-  const routineCount = state.routines.length;
 
   return (
     <>
@@ -178,8 +177,7 @@ function SettingsBody({ settings, state, onClose, onChange, onImport, onReset, o
 
         <Section title="Data">
           <p className="settings__note">
-            {scheduleCount} {scheduleCount === 1 ? 'schedule' : 'schedules'} and {routineCount}{' '}
-            {routineCount === 1 ? 'routine' : 'routines'}, stored on this device.
+            {scheduleCount} {scheduleCount === 1 ? 'schedule' : 'schedules'}, stored on this device.
           </p>
           <div className="settings__actions">
             <button
@@ -229,7 +227,7 @@ function SettingsBody({ settings, state, onClose, onChange, onImport, onReset, o
           title="Replace your data?"
           message={
             pending?.kind === 'import'
-              ? `Your current schedules, routines and settings will be replaced with the backup (${pending.state.schedules.length} schedules, ${pending.state.routines.length} routines).`
+              ? `Your current schedules and settings will be replaced with the backup (${pending.state.schedules.length} schedules).`
               : ''
           }
           confirmLabel="Replace"
@@ -244,7 +242,7 @@ function SettingsBody({ settings, state, onClose, onChange, onImport, onReset, o
         <ConfirmDialog
           open={pending?.kind === 'reset'}
           title="Reset to sample data?"
-          message="All your schedules and routines will be replaced with the starter examples. Settings are kept. Export a backup first if you might want them back."
+          message="All your schedules will be replaced with the starter examples. Settings are kept. Export a backup first if you might want them back."
           confirmLabel="Reset"
           onConfirm={() => {
             onReset();

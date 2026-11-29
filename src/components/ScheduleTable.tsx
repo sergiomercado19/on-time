@@ -79,7 +79,7 @@ export function ScheduleTable({
       </div>
 
       {steps.length === 0 ? (
-        <p className="table__empty">No steps yet. Add a step or insert a routine to work back from your target.</p>
+        <p className="table__empty">No steps yet. Add a step to work back from your target.</p>
       ) : (
         <DndContext
           sensors={sensors}

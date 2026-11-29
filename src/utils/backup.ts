@@ -1,6 +1,6 @@
 import type { AppSettings, AppState } from '../types';
 import { normalizeSettings } from '../data/settings';
-import { isAppState } from '../hooks/useAppState';
+import { isAppState, pickAppState } from '../hooks/useAppState';
 import { downloadFile } from './download';
 
 const BACKUP_APP = 'ontime';
@@ -39,5 +39,5 @@ export function parseBackup(text: string): ParsedBackup {
   if (!isAppState(backup.state)) {
     return { ok: false, error: 'The backup’s schedules are missing or damaged.' };
   }
-  return { ok: true, state: backup.state, settings: normalizeSettings(backup.settings) };
+  return { ok: true, state: pickAppState(backup.state), settings: normalizeSettings(backup.settings) };
 }

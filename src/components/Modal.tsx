@@ -5,7 +5,7 @@ interface ModalProps {
   open: boolean;
   onClose: () => void;
   labelledBy: string;
-  variant?: 'center' | 'sheet' | 'fullscreen';
+  variant?: 'center' | 'fullscreen';
   children: ReactNode;
 }
 

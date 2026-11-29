@@ -2,9 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { AnchorRow } from './components/AnchorRow';
 import { BottomBar } from './components/BottomBar';
 import { ConfirmDialog } from './components/ConfirmDialog';
-import { InsertRoutineDialog } from './components/InsertRoutineDialog';
 import { QuickAdjustChips } from './components/QuickAdjustChips';
-import { SaveRoutineDialog } from './components/SaveRoutineDialog';
 import { SettingsDialog } from './components/SettingsDialog';
 import { ScheduleTable } from './components/ScheduleTable';
 import { ScheduleTabs } from './components/ScheduleTabs';
@@ -21,7 +19,7 @@ import { downloadIcs } from './utils/ics';
 import { computeStartTimes, findLiveStepIndex, totalDuration } from './utils/time';
 import './App.css';
 
-type DialogName = 'insert-routine' | 'save-routine' | 'delete-schedule' | 'settings' | null;
+type DialogName = 'delete-schedule' | 'settings' | null;
 
 export default function App() {
   const { state, active, actions } = useAppState();
@@ -157,12 +155,7 @@ export default function App() {
 
       <footer className="app__footer" ref={footerRef}>
         <AnchorRow label={active.anchorLabel} time={active.anchorTime} onChange={actions.setAnchor} />
-        <BottomBar
-          onAddStep={handleAddStep}
-          onInsertRoutine={() => setDialog('insert-routine')}
-          onSaveRoutine={() => setDialog('save-routine')}
-          canSaveRoutine={active.steps.length > 0}
-        />
+        <BottomBar onAddStep={handleAddStep} />
       </footer>
 
       {focusedStillExists && (
@@ -173,27 +166,6 @@ export default function App() {
         />
       )}
 
-      <InsertRoutineDialog
-        open={dialog === 'insert-routine'}
-        routines={state.routines}
-        onClose={() => setDialog(null)}
-        onInsert={(id) => {
-          const routine = state.routines.find((r) => r.id === id);
-          actions.insertRoutine(id);
-          showToast(`Inserted “${routine?.name ?? 'routine'}”`);
-        }}
-        onDelete={actions.deleteRoutine}
-      />
-      <SaveRoutineDialog
-        open={dialog === 'save-routine'}
-        steps={active.steps}
-        defaultName={`${active.name} Routine`}
-        onClose={() => setDialog(null)}
-        onSave={(name, steps) => {
-          actions.saveRoutine(name, steps);
-          showToast(`Saved routine “${name}”`);
-        }}
-      />
       <ConfirmDialog
         open={dialog === 'delete-schedule'}
         title="Delete this schedule?"

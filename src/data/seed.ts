@@ -1,4 +1,4 @@
-import type { AppState, RoutineTemplate, ScheduleVersion } from '../types';
+import type { AppState, ScheduleVersion } from '../types';
 import { createId } from '../utils/id';
 
 function steps(list: [string, number][]) {
@@ -64,35 +64,5 @@ export function createSeedState(): AppState {
     },
   ];
 
-  const routines: RoutineTemplate[] = [
-    {
-      id: createId(),
-      name: 'Standard Morning Prep',
-      steps: [
-        { label: 'Shower', durationMins: 15 },
-        { label: 'Get dressed', durationMins: 10 },
-        { label: 'Breakfast', durationMins: 20 },
-      ],
-    },
-    {
-      id: createId(),
-      name: 'Out the Door',
-      steps: [
-        { label: 'Pack bag & keys', durationMins: 5 },
-        { label: 'Lock up', durationMins: 2 },
-        { label: 'Walk to car', durationMins: 3 },
-      ],
-    },
-    {
-      id: createId(),
-      name: 'Quick Workout',
-      steps: [
-        { label: 'Warm up', durationMins: 5 },
-        { label: 'Strength circuit', durationMins: 25 },
-        { label: 'Cool down', durationMins: 5 },
-      ],
-    },
-  ];
-
-  return { schedules, activeScheduleId: schedules[0].id, routines };
+  return { schedules, activeScheduleId: schedules[0].id };
 }

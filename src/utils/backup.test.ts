@@ -5,7 +5,6 @@ import { parseBackup } from './backup';
 const state = {
   schedules: [{ id: 's1', name: 'Office', anchorLabel: 'Arrive', anchorTime: '08:00', steps: [] }],
   activeScheduleId: 's1',
-  routines: [],
 };
 
 describe('normalizeSettings', () => {
@@ -27,6 +26,12 @@ describe('parseBackup', () => {
   it('accepts an OnTime backup and normalizes its settings', () => {
     const result = parseBackup(JSON.stringify({ app: 'ontime', version: 1, state, settings: { theme: 'dark' } }));
     expect(result).toEqual({ ok: true, state, settings: { ...DEFAULT_SETTINGS, theme: 'dark' } });
+  });
+
+  it('accepts older backups that still contain routines, dropping them', () => {
+    const legacy = { ...state, routines: [{ id: 'r1', name: 'Prep', steps: [] }] };
+    const result = parseBackup(JSON.stringify({ app: 'ontime', version: 1, state: legacy, settings: {} }));
+    expect(result).toEqual({ ok: true, state, settings: DEFAULT_SETTINGS });
   });
 
   it('rejects files that are not valid OnTime backups', () => {

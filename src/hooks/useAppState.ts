@@ -1,5 +1,5 @@
-import { useCallback, useMemo } from 'react';
-import type { ActivityStep, AppState, RoutineTemplate, ScheduleVersion } from '../types';
+import { useCallback, useEffect, useMemo } from 'react';
+import type { ActivityStep, AppState, ScheduleVersion } from '../types';
 import { createSeedState } from '../data/seed';
 import { createId } from '../utils/id';
 import { useLocalStorage } from './useLocalStorage';
@@ -24,11 +24,6 @@ function isSchedule(v: unknown): v is ScheduleVersion {
   );
 }
 
-function isRoutine(v: unknown): v is RoutineTemplate {
-  const r = v as RoutineTemplate;
-  return !!r && typeof r.id === 'string' && typeof r.name === 'string' && Array.isArray(r.steps);
-}
-
 export function isAppState(v: unknown): v is AppState {
   const s = v as AppState;
   return (
@@ -36,10 +31,15 @@ export function isAppState(v: unknown): v is AppState {
     Array.isArray(s.schedules) &&
     s.schedules.length > 0 &&
     s.schedules.every(isSchedule) &&
-    typeof s.activeScheduleId === 'string' &&
-    Array.isArray(s.routines) &&
-    s.routines.every(isRoutine)
+    typeof s.activeScheduleId === 'string'
   );
+}
+
+const APP_STATE_KEYS = ['schedules', 'activeScheduleId'];
+
+/** Keeps only current fields, dropping anything older versions stored (e.g. the removed routines). */
+export function pickAppState({ schedules, activeScheduleId }: AppState): AppState {
+  return { schedules, activeScheduleId };
 }
 
 function uniqueName(base: string, taken: string[]): string {
@@ -51,6 +51,10 @@ function uniqueName(base: string, taken: string[]): string {
 
 export function useAppState() {
   const [state, setState] = useLocalStorage<AppState>(STORAGE_KEY, createSeedState, isAppState);
+
+  useEffect(() => {
+    if (Object.keys(state).some((key) => !APP_STATE_KEYS.includes(key))) setState(pickAppState(state));
+  }, [state, setState]);
 
   const active = useMemo(
     () => state.schedules.find((s) => s.id === state.activeScheduleId) ?? state.schedules[0],
@@ -143,33 +147,8 @@ export function useAppState() {
       reorderSteps(steps: ActivityStep[]) {
         updateActive((s) => ({ ...s, steps }));
       },
-      insertRoutine(routineId: string) {
-        setState((prev) => {
-          const routine = prev.routines.find((r) => r.id === routineId);
-          if (!routine) return prev;
-          // Unlinked copies: fresh ids so edits never affect the template.
-          const copies = routine.steps.map((step) => ({ ...step, id: createId() }));
-          return {
-            ...prev,
-            schedules: prev.schedules.map((s) =>
-              s.id === prev.activeScheduleId ? { ...s, steps: [...s.steps, ...copies] } : s,
-            ),
-          };
-        });
-      },
-      saveRoutine(name: string, steps: Omit<ActivityStep, 'id'>[]) {
-        const routine: RoutineTemplate = {
-          id: createId(),
-          name,
-          steps: steps.map(({ label, durationMins }) => ({ label, durationMins })),
-        };
-        setState((prev) => ({ ...prev, routines: [...prev.routines, routine] }));
-      },
-      deleteRoutine(routineId: string) {
-        setState((prev) => ({ ...prev, routines: prev.routines.filter((r) => r.id !== routineId) }));
-      },
       replaceAll(next: AppState) {
-        setState(next);
+        setState(pickAppState(next));
       },
       resetToSample() {
         setState(createSeedState());

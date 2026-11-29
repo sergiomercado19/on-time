@@ -24,7 +24,6 @@ needs a secure context, so the app includes a fallback for plain-http LAN testin
   duration field (`inputMode="numeric"`, no spinners) with floating `−5m / +5m / +10m` chips while focused.
 - **Drag-and-drop** reordering via `@dnd-kit` (pointer, touch, and keyboard sensors).
 - **Schedule versions** — tab bar with create, inline rename, 1-tap duplicate, and delete.
-- **Routines library** — save all or some steps as a routine; insert unlinked copies from a bottom sheet.
 - **Summary banner** — start time, total duration, and a **Remind me** button that exports an `.ics` calendar reminder.
 - **Live Now** — checks the clock every 15 s and highlights the step in progress.
 - **Settings** (gear, top right) — theme (System / Light / Dark), 12- or 24-hour time, default step duration,
