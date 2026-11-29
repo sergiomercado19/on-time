@@ -1,7 +1,10 @@
 .chips {
   position: fixed;
   z-index: 40;
-  left: 50%;
+  top: 0;
+  left: 0;
+  /* Fixed elements shrink as `left` grows; a stable width keeps the measured position from oscillating. */
+  width: max-content;
   display: flex;
   gap: var(--space-2);
   padding: var(--space-2);
@@ -9,12 +12,19 @@
   border-radius: 999px;
   background: var(--surface-elevated);
   box-shadow: var(--shadow-lg);
-  transform: translateX(-50%);
-  animation: chips-in 140ms ease-out;
+  animation: chips-in-above 140ms ease-out;
 }
 
-@keyframes chips-in {
-  from { opacity: 0; transform: translate(-50%, 0.5rem); }
+.chips[data-side='below'] {
+  animation-name: chips-in-below;
+}
+
+@keyframes chips-in-above {
+  from { opacity: 0; transform: translateY(0.375rem); }
+}
+
+@keyframes chips-in-below {
+  from { opacity: 0; transform: translateY(-0.375rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

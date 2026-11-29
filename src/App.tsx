@@ -91,12 +91,9 @@ export default function App() {
     [actions],
   );
 
-  // Floating UI sits just above the on-screen keyboard (iOS) or above the pinned footer otherwise.
-  const overlayBottom = keyboardInset > 0 ? keyboardInset : footerHeight;
-  const chipsBottom = overlayBottom + 8;
+  // Toasts sit just above the on-screen keyboard (iOS) or above the pinned footer otherwise.
+  const toastBottom = keyboardInset > 0 ? keyboardInset : footerHeight;
   const focusedStillExists = focusedDurationId !== null && active.steps.some((s) => s.id === focusedDurationId);
-  // Stack toasts above the quick-adjust chips (~56px tall) when they're showing.
-  const toastBottom = overlayBottom + (focusedStillExists ? 64 : 0);
 
   return (
     <div className="app" style={{ '--toast-bottom': `${toastBottom}px` } as CSSProperties}>
@@ -171,7 +168,7 @@ export default function App() {
       {focusedStillExists && (
         <QuickAdjustChips
           values={settings.quickAdjustMins}
-          bottomOffset={chipsBottom}
+          stepId={focusedDurationId!}
           onAdjust={(delta) => actions.adjustStepDuration(focusedDurationId!, delta)}
         />
       )}

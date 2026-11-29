@@ -80,6 +80,7 @@ export const StepRow = memo(function StepRow({
 
       <input
         className="row__duration"
+        data-duration-for={step.id}
         type="text"
         inputMode="numeric"
         pattern="[0-9]*"
