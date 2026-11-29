@@ -25,10 +25,10 @@ needs a secure context, so the app includes a fallback for plain-http LAN testin
 - **Drag-and-drop** reordering via `@dnd-kit` (pointer, touch, and keyboard sensors).
 - **Schedule versions** — tab bar with create, inline rename, 1-tap duplicate, and delete.
 - **Routines library** — save all or some steps as a routine; insert unlinked copies from a bottom sheet.
-- **Summary banner** — start time, total duration, and `.ics` alarm export.
+- **Summary banner** — start time, total duration, and a **Remind me** button that exports an `.ics` calendar reminder.
 - **Live Now** — checks the clock every 15 s and highlights the step in progress.
 - **Settings** (gear, top right) — theme (System / Light / Dark), 12- or 24-hour time, default step duration,
-  quick-adjust chip amounts, `.ics` alarm lead time, and backup export / import / reset to sample data.
+  quick-adjust chip amounts, reminder alert lead time, and backup export / import / reset to sample data.
 - **Offline-first PWA** — `vite-plugin-pwa` manifest (`display: standalone`) and Workbox precaching.
 - All state persists to `localStorage` (`ontime:state:v1`), seeded with sample schedules on first launch.
   Once installed, the app requests [persistent storage](https://developer.mozilla.org/docs/Web/API/StorageManager/persist)

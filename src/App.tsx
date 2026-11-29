@@ -60,7 +60,7 @@ export default function App() {
 
   const handleExportIcs = () => {
     downloadIcs(active, { leadMins: settings.reminderLeadMins, timeFormat: settings.timeFormat });
-    showToast('Reminder downloaded — open it to add an alarm');
+    showToast('Reminder downloaded — open it to add it to your calendar');
   };
 
   const handleAddStep = () => {

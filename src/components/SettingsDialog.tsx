@@ -153,7 +153,7 @@ function SettingsBody({ settings, state, onClose, onChange, onImport, onReset, o
 
         <Section title="Reminders">
           <label className="settings__row">
-            <span className="settings__label">.ics alarm</span>
+            <span className="settings__label">“Remind me” alert</span>
             <select
               className="settings__select"
               value={settings.reminderLeadMins}

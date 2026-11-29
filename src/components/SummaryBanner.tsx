@@ -37,9 +37,14 @@ export function SummaryBanner({
         </p>
       </div>
       <div className="summary__actions">
-        <button type="button" className="summary__btn" onClick={onExportIcs} aria-label="Download alarm reminder (.ics)">
+        <button
+          type="button"
+          className="summary__btn"
+          onClick={onExportIcs}
+          title="Add a reminder for your start time to your calendar"
+        >
           <Icon name="alarm_add" />
-          <span>.ics</span>
+          <span>Remind me</span>
         </button>
       </div>
     </section>
