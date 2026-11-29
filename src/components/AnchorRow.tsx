@@ -8,7 +8,7 @@ interface AnchorRowProps {
 
 export function AnchorRow({ label, time, onChange }: AnchorRowProps) {
   return (
-    <div className="anchor" role="group" aria-label="Target">
+    <div className="anchor" role="group" aria-label="Target" data-tour="anchor">
       <label className="anchor__time">
         <span className="anchor__caption">Target time</span>
         <input

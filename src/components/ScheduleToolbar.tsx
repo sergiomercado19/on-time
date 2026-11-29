@@ -12,7 +12,7 @@ interface ScheduleToolbarProps {
 
 export function ScheduleToolbar({ name, canDelete, onRename, onDuplicate, onDelete }: ScheduleToolbarProps) {
   return (
-    <div className="toolbar">
+    <div className="toolbar" data-tour="toolbar">
       <input
         className="toolbar__name"
         type="text"

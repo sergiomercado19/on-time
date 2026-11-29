@@ -1,0 +1,101 @@
+/* Full-screen transparent dialog: the spotlight's giant shadow is the dimming mask. */
+.tour {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.tour::backdrop {
+  background: transparent;
+}
+
+.tour__spot {
+  position: fixed;
+  border-radius: var(--radius-md);
+  box-shadow:
+    0 0 0 2px var(--accent-color),
+    0 0 0 100vmax rgb(0 0 0 / 0.6);
+  pointer-events: none;
+  transition: top 220ms ease, left 220ms ease, width 220ms ease, height 220ms ease;
+}
+
+/* No target: dim everything by collapsing the hole to a point in the centre. */
+.tour__spot--none {
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.6);
+}
+
+.tour__card {
+  position: fixed;
+  width: min(20rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-lg);
+  transition: top 220ms ease, left 220ms ease;
+}
+
+/* Phones: span the screen edge to edge (minus a gutter), so long text never runs off the side. */
+.tour__card--mobile {
+  right: 12px;
+  width: auto;
+}
+
+/* Steps without a highlight (the welcome): centred on every screen size. */
+.tour__card--center {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  width: min(22rem, calc(100vw - 1.5rem));
+  transform: translate(-50%, -50%);
+}
+
+.tour__count {
+  margin: 0 0 var(--space-1);
+  color: var(--accent-color);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tour__title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.tour__text {
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.tour__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour__spot,
+  .tour__card {
+    transition: none;
+  }
+}

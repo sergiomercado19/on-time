@@ -24,7 +24,7 @@ export function SummaryBanner({
   const anchorText = formatTime(parseHHmm(anchorTime), timeFormat);
   const startText = startMins === null ? anchorText : formatTime(startMins, timeFormat);
   return (
-    <section className="summary" aria-label="Schedule summary">
+    <section className="summary" aria-label="Schedule summary" data-tour="summary">
       <div className="summary__main">
         <p className="summary__start">
           Start at <strong className="summary__time">{startText}</strong>

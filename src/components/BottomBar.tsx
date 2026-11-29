@@ -7,7 +7,7 @@ interface BottomBarProps {
 
 export function BottomBar({ onAddStep }: BottomBarProps) {
   return (
-    <div className="bottombar">
+    <div className="bottombar" data-tour="add-step">
       <button type="button" className="bottombar__btn bottombar__btn--primary" onClick={onAddStep}>
         <Icon name="add" /> Add Step
       </button>

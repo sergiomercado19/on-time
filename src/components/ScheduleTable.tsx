@@ -70,7 +70,7 @@ export function ScheduleTable({
   };
 
   return (
-    <div className="table" role="group" aria-label="Activities, earliest first">
+    <div className="table" role="group" aria-label="Activities, earliest first" data-tour="steps">
       <div className="table__head" aria-hidden="true">
         <span>Start</span>
         <span>Activity</span>

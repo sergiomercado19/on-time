@@ -34,7 +34,7 @@ export function ScheduleTabs({ schedules, activeId, onSelect, onCreate }: Schedu
   };
 
   return (
-    <nav className="tabs" aria-label="Schedules">
+    <nav className="tabs" aria-label="Schedules" data-tour="tabs">
       <Tooltip text="New schedule">
         <button type="button" className="tabs__new" onClick={onCreate} aria-label="New schedule">
           <Icon name="add" />

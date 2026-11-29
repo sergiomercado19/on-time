@@ -12,6 +12,7 @@ import { Toast } from './components/Toast';
 import { Icon } from './components/icons';
 import { Logo } from './components/Logo';
 import { Tooltip } from './components/Tooltip';
+import { Tutorial } from './components/Tutorial';
 import { useAppState } from './hooks/useAppState';
 import { useKeyboardInset } from './hooks/useKeyboardInset';
 import { useNowMinutes } from './hooks/useNow';
@@ -102,7 +103,13 @@ export default function App() {
           <Logo />
           <span className="app__title">OnTime</span>
           <Tooltip text="Settings" className="app__settings-anchor">
-            <button type="button" className="app__settings" onClick={() => setDialog('settings')} aria-label="Settings">
+            <button
+              type="button"
+              className="app__settings"
+              onClick={() => setDialog('settings')}
+              aria-label="Settings"
+              data-tour="settings"
+            >
               <Icon name="settings" />
             </button>
           </Tooltip>
@@ -188,6 +195,7 @@ export default function App() {
       />
 
       <Toast toast={toast} onDismiss={dismissToast} />
+      <Tutorial />
     </div>
   );
 }
