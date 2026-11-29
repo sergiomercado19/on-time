@@ -1,0 +1,55 @@
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+}
+
+.tabs__scroller {
+  display: flex;
+  flex: 1;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-block: var(--space-2);
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+
+.tabs__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs__tab {
+  flex: none;
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.tabs__tab[aria-selected='true'] {
+  border-color: var(--accent-color);
+  background: var(--accent-color);
+  color: var(--accent-contrast);
+}
+
+.tabs__new {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.375rem;
+  line-height: 1;
+}

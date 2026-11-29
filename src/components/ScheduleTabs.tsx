@@ -1,0 +1,61 @@
+import { useEffect, useRef } from 'react';
+import type { ScheduleVersion } from '../types';
+import './ScheduleTabs.css';
+
+interface ScheduleTabsProps {
+  schedules: ScheduleVersion[];
+  activeId: string;
+  onSelect: (id: string) => void;
+  onCreate: () => void;
+}
+
+export function ScheduleTabs({ schedules, activeId, onSelect, onCreate }: ScheduleTabsProps) {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    scrollerRef.current
+      ?.querySelector(`[data-tab-id="${activeId}"]`)
+      ?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  }, [activeId, schedules.length]);
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const index = schedules.findIndex((s) => s.id === activeId);
+    let next = -1;
+    if (e.key === 'ArrowRight') next = (index + 1) % schedules.length;
+    else if (e.key === 'ArrowLeft') next = (index - 1 + schedules.length) % schedules.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = schedules.length - 1;
+    if (next === -1) return;
+    e.preventDefault();
+    onSelect(schedules[next].id);
+    e.currentTarget.querySelector<HTMLButtonElement>(`[data-tab-id="${schedules[next].id}"]`)?.focus();
+  };
+
+  return (
+    <nav className="tabs" aria-label="Schedules">
+      <div ref={scrollerRef} className="tabs__scroller" role="tablist" aria-label="Schedule versions" onKeyDown={onKeyDown}>
+        {schedules.map((schedule) => {
+          const selected = schedule.id === activeId;
+          return (
+            <button
+              key={schedule.id}
+              type="button"
+              role="tab"
+              data-tab-id={schedule.id}
+              aria-selected={selected}
+              aria-controls="schedule-panel"
+              tabIndex={selected ? 0 : -1}
+              className="tabs__tab"
+              onClick={() => onSelect(schedule.id)}
+            >
+              {schedule.name || 'Untitled'}
+            </button>
+          );
+        })}
+      </div>
+      <button type="button" className="tabs__new" onClick={onCreate} aria-label="New schedule">
+        <span aria-hidden="true">+</span>
+      </button>
+    </nav>
+  );
+}
