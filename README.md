@@ -13,6 +13,16 @@ npm run preview  # serve the production build
 npm test         # unit tests for the reverse-time math
 ```
 
+### Starting data
+
+- **Dev** (`npm run dev`): the first launch on an origin is seeded with sample schedules
+  ([`src/data/seed.ts`](src/data/seed.ts)), and Settings offers **Reset to sample data** to get them back.
+- **Production** (`npm run build`): a fresh install starts with one empty schedule, and Settings offers
+  **Erase all data** instead. The sample data isn't included in the production bundle.
+
+Both live in [`src/data/initialState.ts`](src/data/initialState.ts), switched on `import.meta.env.DEV`.
+Saved data is per origin (scheme + host + port), so `npm run preview` on its own port behaves like a fresh install.
+
 To test on a phone on the same network, run `npm run dev -- --host`. `crypto.randomUUID`
 needs a secure context, so the app includes a fallback for plain-http LAN testing.
 
@@ -27,9 +37,9 @@ needs a secure context, so the app includes a fallback for plain-http LAN testin
 - **Summary banner** — start time, total duration, and a **Remind me** button that exports an `.ics` calendar reminder.
 - **Live Now** — checks the clock every 15 s and highlights the step in progress.
 - **Settings** (gear, top right) — theme (System / Light / Dark), 12- or 24-hour time, default step duration,
-  quick-adjust chip amounts, reminder alert lead time, and backup export / import / reset to sample data.
+  quick-adjust chip amounts, reminder alert lead time, and backup export / import / reset.
 - **Offline-first PWA** — `vite-plugin-pwa` manifest (`display: standalone`) and Workbox precaching.
-- All state persists to `localStorage` (`ontime:state:v1`), seeded with sample schedules on first launch.
+- All state persists to `localStorage` (`ontime:state:v1`); see [Starting data](#starting-data) for the first launch.
   Once installed, the app requests [persistent storage](https://developer.mozilla.org/docs/Web/API/StorageManager/persist)
   so the browser won't evict it under storage pressure, and open windows (installed app + browser tab) stay in sync.
   On iOS, the home-screen app has its own storage, separate from Safari, so data entered in a Safari tab won't carry over.

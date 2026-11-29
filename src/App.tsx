@@ -185,7 +185,7 @@ export default function App() {
           actions.replaceAll(nextState);
           replaceSettings(nextSettings);
         }}
-        onReset={actions.resetToSample}
+        onReset={actions.resetData}
         onNotify={showToast}
       />
 

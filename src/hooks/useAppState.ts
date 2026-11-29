@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo } from 'react';
 import type { ActivityStep, AppState, ScheduleVersion } from '../types';
-import { createSeedState } from '../data/seed';
+import { createInitialState } from '../data/initialState';
 import { createId } from '../utils/id';
 import { useLocalStorage } from './useLocalStorage';
 
@@ -50,7 +50,7 @@ function uniqueName(base: string, taken: string[]): string {
 }
 
 export function useAppState() {
-  const [state, setState] = useLocalStorage<AppState>(STORAGE_KEY, createSeedState, isAppState);
+  const [state, setState] = useLocalStorage<AppState>(STORAGE_KEY, createInitialState, isAppState);
 
   useEffect(() => {
     if (Object.keys(state).some((key) => !APP_STATE_KEYS.includes(key))) setState(pickAppState(state));
@@ -150,8 +150,8 @@ export function useAppState() {
       replaceAll(next: AppState) {
         setState(pickAppState(next));
       },
-      resetToSample() {
-        setState(createSeedState());
+      resetData() {
+        setState(createInitialState());
       },
     }),
     [setState, updateActive],

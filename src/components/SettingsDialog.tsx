@@ -1,5 +1,6 @@
 import { useId, useRef, useState, type CSSProperties, type ChangeEvent, type ReactNode } from 'react';
 import type { AppSettings, AppState, ThemePreference, TimeFormat } from '../types';
+import { USES_SAMPLE_DATA } from '../data/initialState';
 import { MAX_STEP_MINS, REMINDER_LEAD_OPTIONS } from '../data/settings';
 import { useSystemScheme } from '../hooks/useSystemScheme';
 import { exportBackup, parseBackup } from '../utils/backup';
@@ -26,6 +27,22 @@ export function SettingsDialog(props: SettingsDialogProps) {
     </Modal>
   );
 }
+
+const RESET_COPY = USES_SAMPLE_DATA
+  ? {
+      action: 'Reset to sample data',
+      title: 'Reset to sample data?',
+      message: 'All your schedules will be replaced with the sample schedules.',
+      confirm: 'Reset',
+      done: 'Reset to sample data',
+    }
+  : {
+      action: 'Erase all data',
+      title: 'Erase all data?',
+      message: 'All your schedules will be deleted and you’ll start again with one empty schedule.',
+      confirm: 'Erase',
+      done: 'All data erased',
+    };
 
 const CHIP_OPTIONS = [-30, -15, -10, -5, -1, 1, 5, 10, 15, 30];
 
@@ -211,7 +228,7 @@ function SettingsBody({ settings, state, onClose, onChange, onImport, onReset, o
               className="settings__action settings__action--danger"
               onClick={() => setPending({ kind: 'reset' })}
             >
-              <Icon name="restart_alt" /> Reset to sample data
+              <Icon name="restart_alt" /> {RESET_COPY.action}
             </button>
           </div>
           <p className="settings__status" role="status">
@@ -241,13 +258,13 @@ function SettingsBody({ settings, state, onClose, onChange, onImport, onReset, o
         />
         <ConfirmDialog
           open={pending?.kind === 'reset'}
-          title="Reset to sample data?"
-          message="All your schedules will be replaced with the starter examples. Settings are kept. Export a backup first if you might want them back."
-          confirmLabel="Reset"
+          title={RESET_COPY.title}
+          message={`${RESET_COPY.message} Settings are kept. Export a backup first if you might want them back.`}
+          confirmLabel={RESET_COPY.confirm}
           onConfirm={() => {
             onReset();
             onClose();
-            onNotify('Reset to sample data');
+            onNotify(RESET_COPY.done);
           }}
           onClose={() => setPending(null)}
         />
