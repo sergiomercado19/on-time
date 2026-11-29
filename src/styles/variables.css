@@ -1,31 +1,32 @@
 :root {
+  /* Follows the system by default; the in-app Appearance setting pins it via <meta name="color-scheme">. */
   color-scheme: light dark;
 
-  --bg-primary: #f8fafc;
-  --bg-secondary: #f1f5f9;
-  --surface-card: #ffffff;
-  --surface-elevated: #ffffff;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-tertiary: #64748b;
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --accent-color: #0369a1;
-  --accent-soft: #e0f2fe;
-  --accent-contrast: #ffffff;
-  --accent-on-dark: #7dd3fc;
-  --danger-color: #b91c1c;
-  --danger-soft: #fee2e2;
-  --banner-bg: #0f172a;
-  --banner-text: #f8fafc;
+  --bg-primary: light-dark(#f8fafc, #0b1120);
+  --bg-secondary: light-dark(#f1f5f9, #111827);
+  --surface-card: light-dark(#ffffff, #131c2e);
+  --surface-elevated: light-dark(#ffffff, #1a2438);
+  --text-primary: light-dark(#0f172a, #f1f5f9);
+  --text-secondary: light-dark(#475569, #a5b4c8);
+  --text-tertiary: light-dark(#64748b, #7c8ba1);
+  --border-subtle: light-dark(#e2e8f0, #233047);
+  --border-strong: light-dark(#cbd5e1, #33425c);
+  --accent-color: light-dark(#0369a1, #38bdf8);
+  --accent-soft: light-dark(#e0f2fe, rgb(56 189 248 / 0.14));
+  --accent-contrast: light-dark(#ffffff, #062033);
+  --accent-on-dark: light-dark(#7dd3fc, #0369a1);
+  --danger-color: light-dark(#b91c1c, #f87171);
+  --danger-soft: light-dark(#fee2e2, rgb(248 113 113 / 0.14));
+  --banner-bg: light-dark(#0f172a, #0c4a6e);
+  --banner-text: light-dark(#f8fafc, #f0f9ff);
   --banner-border: rgb(255 255 255 / 0.18);
   --banner-btn-bg: rgb(255 255 255 / 0.08);
-  --toast-bg: #0f172a;
-  --toast-text: #f8fafc;
-  --backdrop: rgb(15 23 42 / 0.45);
+  --toast-bg: light-dark(#0f172a, #f1f5f9);
+  --toast-text: light-dark(#f8fafc, #0f172a);
+  --backdrop: light-dark(rgb(15 23 42 / 0.45), rgb(0 0 0 / 0.6));
 
-  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.08);
-  --shadow-lg: 0 10px 30px rgb(15 23 42 / 0.18);
+  --shadow-sm: 0 1px 2px light-dark(rgb(15 23 42 / 0.08), rgb(0 0 0 / 0.4));
+  --shadow-lg: 0 10px 30px light-dark(rgb(15 23 42 / 0.18), rgb(0 0 0 / 0.5));
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
@@ -39,31 +40,11 @@
   --space-6: 1.5rem;
 
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-primary: #0b1120;
-    --bg-secondary: #111827;
-    --surface-card: #131c2e;
-    --surface-elevated: #1a2438;
-    --text-primary: #f1f5f9;
-    --text-secondary: #a5b4c8;
-    --text-tertiary: #7c8ba1;
-    --border-subtle: #233047;
-    --border-strong: #33425c;
-    --accent-color: #38bdf8;
-    --accent-soft: rgb(56 189 248 / 0.14);
-    --accent-contrast: #062033;
-    --accent-on-dark: #0369a1;
-    --danger-color: #f87171;
-    --danger-soft: rgb(248 113 113 / 0.14);
-    --banner-bg: #0c4a6e;
-    --banner-text: #f0f9ff;
-    --toast-bg: #f1f5f9;
-    --toast-text: #0f172a;
-    --backdrop: rgb(0 0 0 / 0.6);
-    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-    --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
   }
 }
