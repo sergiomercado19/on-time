@@ -89,6 +89,26 @@
   text-align: center;
 }
 
+/* Custom chevron (inset from the edge) in place of the native one; the OS picker still opens on tap. */
+.settings__select-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.settings__select {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+}
+
+.settings__select-chevron {
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  top: 50%;
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  transform: translateY(-50%);
+}
+
 .settings__input:focus,
 .settings__select:focus {
   border-color: var(--accent-color);

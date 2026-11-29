@@ -130,25 +130,27 @@ function SettingsBody({ settings, state, onClose, onChange, onImport, onReset, o
             <legend className="settings__label">Quick-adjust buttons</legend>
             <div className="settings__chips">
               {settings.quickAdjustMins.map((value, index) => (
-                <select
-                  key={index}
-                  className="settings__select"
-                  aria-label={`Quick-adjust button ${index + 1}`}
-                  value={value}
-                  onChange={(e) => {
-                    const next = [...settings.quickAdjustMins] as AppSettings['quickAdjustMins'];
-                    next[index] = Number(e.target.value);
-                    onChange({ quickAdjustMins: next });
-                  }}
-                >
-                  {(CHIP_OPTIONS.includes(value) ? CHIP_OPTIONS : [...CHIP_OPTIONS, value].sort((a, b) => a - b)).map(
-                    (n) => (
-                      <option key={n} value={n}>
-                        {formatSigned(n)}
-                      </option>
-                    ),
-                  )}
-                </select>
+                <span key={index} className="settings__select-wrap">
+                  <select
+                    className="settings__select"
+                    aria-label={`Quick-adjust button ${index + 1}`}
+                    value={value}
+                    onChange={(e) => {
+                      const next = [...settings.quickAdjustMins] as AppSettings['quickAdjustMins'];
+                      next[index] = Number(e.target.value);
+                      onChange({ quickAdjustMins: next });
+                    }}
+                  >
+                    {(CHIP_OPTIONS.includes(value) ? CHIP_OPTIONS : [...CHIP_OPTIONS, value].sort((a, b) => a - b)).map(
+                      (n) => (
+                        <option key={n} value={n}>
+                          {formatSigned(n)}
+                        </option>
+                      ),
+                    )}
+                  </select>
+                  <Icon name="keyboard_arrow_down" className="settings__select-chevron" />
+                </span>
               ))}
             </div>
           </fieldset>
@@ -157,17 +159,20 @@ function SettingsBody({ settings, state, onClose, onChange, onImport, onReset, o
         <Section title="Reminders">
           <label className="settings__row">
             <span className="settings__label">“Remind me” alert</span>
-            <select
-              className="settings__select"
-              value={settings.reminderLeadMins}
-              onChange={(e) => onChange({ reminderLeadMins: Number(e.target.value) })}
-            >
-              {REMINDER_LEAD_OPTIONS.map((n) => (
-                <option key={n} value={n}>
-                  {n === 0 ? 'At start time' : `${n} min before`}
-                </option>
-              ))}
-            </select>
+            <span className="settings__select-wrap">
+              <select
+                className="settings__select"
+                value={settings.reminderLeadMins}
+                onChange={(e) => onChange({ reminderLeadMins: Number(e.target.value) })}
+              >
+                {REMINDER_LEAD_OPTIONS.map((n) => (
+                  <option key={n} value={n}>
+                    {n === 0 ? 'At start time' : `${n} min before`}
+                  </option>
+                ))}
+              </select>
+              <Icon name="keyboard_arrow_down" className="settings__select-chevron" />
+            </span>
           </label>
         </Section>
 
