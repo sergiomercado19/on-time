@@ -40,8 +40,7 @@
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-tertiary);
-  font-size: 1rem;
-  letter-spacing: -0.2em;
+  font-size: 1.25rem;
   cursor: grab;
   touch-action: none;
 }
@@ -140,7 +139,7 @@
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-tertiary);
-  font-size: 1.125rem;
+  font-size: 1.25rem;
 }
 
 .row__delete:hover,

@@ -78,3 +78,9 @@ button:disabled {
   background: var(--danger-color);
   color: #fff;
 }
+
+.icon {
+  display: block;
+  flex: none;
+  pointer-events: none;
+}

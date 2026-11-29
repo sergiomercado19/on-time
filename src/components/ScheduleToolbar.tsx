@@ -1,3 +1,4 @@
+import { Icon } from './icons';
 import './ScheduleToolbar.css';
 
 interface ScheduleToolbarProps {
@@ -25,7 +26,7 @@ export function ScheduleToolbar({ name, canDelete, onRename, onDuplicate, onDele
         }}
       />
       <button type="button" className="toolbar__btn" onClick={onDuplicate}>
-        <span aria-hidden="true">⧉</span> Duplicate
+        <Icon name="content_copy" /> Duplicate
       </button>
       <button
         type="button"
@@ -35,7 +36,7 @@ export function ScheduleToolbar({ name, canDelete, onRename, onDuplicate, onDele
         aria-label="Delete schedule"
         title={canDelete ? 'Delete schedule' : 'Keep at least one schedule'}
       >
-        <span aria-hidden="true">🗑</span>
+        <Icon name="delete" />
       </button>
     </div>
   );

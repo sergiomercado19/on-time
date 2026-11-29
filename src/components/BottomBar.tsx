@@ -1,3 +1,4 @@
+import { Icon } from './icons';
 import './BottomBar.css';
 
 interface BottomBarProps {
@@ -11,7 +12,7 @@ export function BottomBar({ onAddStep, onInsertRoutine, onSaveRoutine, canSaveRo
   return (
     <div className="bottombar">
       <button type="button" className="bottombar__btn bottombar__btn--primary" onClick={onAddStep}>
-        + Add Step
+        <Icon name="add" /> Add Step
       </button>
       <button type="button" className="bottombar__btn" onClick={onInsertRoutine}>
         Insert Routine

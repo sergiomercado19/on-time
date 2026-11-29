@@ -5,6 +5,10 @@
 }
 
 .bottombar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
   min-height: 3rem;
   padding: 0 var(--space-2);
   border: 1px solid var(--border-subtle);
@@ -15,6 +19,10 @@
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.15;
+}
+
+.bottombar__btn .icon {
+  font-size: 1.25rem;
 }
 
 .bottombar__btn--primary {

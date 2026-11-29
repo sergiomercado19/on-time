@@ -46,6 +46,10 @@
   font-weight: 600;
 }
 
+.toolbar__btn .icon {
+  font-size: 1.125rem;
+}
+
 .toolbar__btn--danger {
   padding: 0;
   color: var(--danger-color);

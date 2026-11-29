@@ -3,7 +3,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { memo, useState } from 'react';
 import type { ComputedStep } from '../types';
 import { formatTime12 } from '../utils/time';
-import { CloseIcon } from './icons';
+import { Icon } from './icons';
 import './StepRow.css';
 
 interface StepRowProps {
@@ -53,7 +53,7 @@ export const StepRow = memo(function StepRow({
           {...attributes}
           {...listeners}
         >
-          <span aria-hidden="true">⋮⋮</span>
+          <Icon name="drag_indicator" />
         </button>
         <span className="row__time">
           <time>{time}</time>
@@ -109,7 +109,7 @@ export const StepRow = memo(function StepRow({
       />
 
       <button type="button" className="row__delete" aria-label={`Delete ${name}`} onClick={() => onDelete(step.id)}>
-        <CloseIcon />
+        <Icon name="close" />
       </button>
     </li>
   );

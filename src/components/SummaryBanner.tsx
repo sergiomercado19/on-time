@@ -1,4 +1,5 @@
 import { formatDuration, formatTime12 } from '../utils/time';
+import { Icon } from './icons';
 import './SummaryBanner.css';
 
 interface SummaryBannerProps {
@@ -43,11 +44,11 @@ export function SummaryBanner({
           data-copied={copied ? '' : undefined}
           aria-label={`Copy start time ${startText}`}
         >
-          <span aria-hidden="true">{copied ? '✓' : '⧉'}</span>
+          <Icon name={copied ? 'check' : 'content_copy'} />
           <span>{copied ? 'Copied!' : 'Copy'}</span>
         </button>
         <button type="button" className="summary__btn" onClick={onExportIcs} aria-label="Download alarm reminder (.ics)">
-          <span aria-hidden="true">⏰</span>
+          <Icon name="alarm_add" />
           <span>.ics</span>
         </button>
       </div>

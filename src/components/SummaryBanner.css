@@ -59,6 +59,10 @@
   transition: background-color 150ms ease, transform 150ms ease;
 }
 
+.summary__btn .icon {
+  font-size: 1.25rem;
+}
+
 .summary__btn:active {
   transform: scale(0.96);
 }
