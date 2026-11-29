@@ -1,0 +1,48 @@
+# OnTime
+
+A mobile-first PWA that builds your schedule **backwards** from when you need to arrive.
+Set a target (e.g. *Arrive at Office · 8:00 AM*), list your activities, and OnTime tells you when to start.
+
+## Quick start
+
+```sh
+npm install
+npm run dev      # http://localhost:5173 (service worker enabled in dev)
+npm run build    # type-check + production build with Workbox precache
+npm run preview  # serve the production build
+npm test         # unit tests for the reverse-time math
+```
+
+To test on a phone on the same network, run `npm run dev -- --host`. Clipboard and `crypto.randomUUID`
+need a secure context, so the app includes fallbacks for plain-http LAN testing.
+
+## Features
+
+- **Reverse calculation** — each step starts `durationMins` before the step below it; the bottom step subtracts
+  from the pinned anchor time. Times wrap with `((mins % 1440) + 1440) % 1440`, so schedules can cross midnight.
+- **3-column table** — 12-hour start time with drag handle, inline-editable activity name, and a numeric
+  duration field (`inputMode="numeric"`, no spinners) with floating `−5m / +5m / +10m` chips while focused.
+- **Drag-and-drop** reordering via `@dnd-kit` (pointer, touch, and keyboard sensors).
+- **Schedule versions** — tab bar with create, inline rename, 1-tap duplicate, and delete.
+- **Routines library** — save all or some steps as a routine; insert unlinked copies from a bottom sheet.
+- **Summary banner** — start time, total duration, copy-to-clipboard, and `.ics` alarm export.
+- **Live Now** — checks the clock every 15 s and highlights the step in progress.
+- **Offline-first PWA** — `vite-plugin-pwa` manifest (`display: standalone`) and Workbox precaching.
+- All state persists to `localStorage` (`ontime:state:v1`), seeded with sample schedules on first launch.
+
+## Project layout
+
+```
+src/
+  types.ts                 Data model
+  utils/time.ts            Reverse-time math, formatting, live-step detection
+  utils/ics.ts             .ics reminder export
+  hooks/useAppState.ts     State + actions, persisted via useLocalStorage
+  hooks/useNow.ts          15-second clock tick
+  hooks/useKeyboardInset.ts  Positions quick-adjust chips above the iOS keyboard
+  components/              UI components, each with its own .css file
+  styles/variables.css     Design tokens + dark mode (prefers-color-scheme)
+  styles/global.css        Reset, iOS input sizing, overscroll handling
+```
+
+Regenerate PNG icons from `public/favicon.svg` with `npm run generate-pwa-assets`.
