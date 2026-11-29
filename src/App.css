@@ -6,7 +6,12 @@
   margin: 0 auto;
 }
 
+/* Sticky + opaque at the very top: iOS 26 Safari tints the status-bar area with a top fixed/sticky
+   element's background instead of applying its blurred scroll-edge effect. */
 .app__header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   flex: none;
   padding-top: env(safe-area-inset-top);
   border-bottom: 1px solid var(--border-subtle);
