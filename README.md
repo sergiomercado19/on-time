@@ -45,4 +45,4 @@ src/
   styles/global.css        Reset, iOS input sizing, overscroll handling
 ```
 
-Regenerate PNG icons from `public/favicon.svg` with `npm run generate-pwa-assets`.
+Regenerate PNG icons from `public/favicon.svg` with `npm run generate-pwa-assets`. The mark is a clock face forming the **O** of OnTime, with hands at 10 and 2 that double as a check mark.
