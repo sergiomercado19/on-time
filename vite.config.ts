@@ -2,7 +2,11 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+// GitHub Pages serves project sites from /<repo>/, so CI passes that in; local dev and preview stay at /.
+const base = process.env.BASE_PATH ?? '/';
+
 export default defineConfig({
+  base,
   plugins: [
     react(),
     VitePWA({
@@ -14,8 +18,7 @@ export default defineConfig({
         short_name: 'OnTime',
         description: 'Plan backwards from when you need to arrive. Know exactly when to start.',
         lang: 'en',
-        start_url: '/',
-        scope: '/',
+        // start_url and scope default to `base`.
         display: 'standalone',
         orientation: 'portrait',
         theme_color: '#0f172a',

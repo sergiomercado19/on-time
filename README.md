@@ -26,6 +26,21 @@ Saved data is per origin (scheme + host + port), so `npm run preview` on its own
 To test on a phone on the same network, run `npm run dev -- --host`. `crypto.randomUUID`
 needs a secure context, so the app includes a fallback for plain-http LAN testing.
 
+## Deploying to GitHub Pages
+
+[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) tests, builds and publishes the app on
+every push to `master` (or manually from the Actions tab) to `https://<owner>.github.io/<repo>/`.
+
+1. In the repo, go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions** (one time).
+2. Push to `master`. The deployed URL appears on the workflow run and under **Settings → Pages**.
+
+The site is served from a subpath, so the workflow passes it to Vite as `BASE_PATH` (e.g. `/on-time/`). Asset URLs,
+the PWA manifest's `start_url`/`scope` and the service worker scope all follow it. To reproduce locally:
+
+```sh
+BASE_PATH=/on-time/ npm run build && npx vite preview --base /on-time/
+```
+
 ## Features
 
 - **Reverse calculation** — each step starts `durationMins` before the step below it; the bottom step subtracts
