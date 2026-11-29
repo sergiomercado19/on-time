@@ -1,0 +1,32 @@
+.bottombar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.bottombar__btn {
+  min-height: 3rem;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.bottombar__btn--primary {
+  border-color: var(--accent-color);
+  background: var(--accent-color);
+  color: var(--accent-contrast);
+}
+
+.bottombar__btn:disabled {
+  opacity: 0.45;
+}
+
+.bottombar__btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
