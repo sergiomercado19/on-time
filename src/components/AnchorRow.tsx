@@ -32,9 +32,6 @@ export function AnchorRow({ label, time, onChange }: AnchorRowProps) {
           }}
         />
       </label>
-      <span className="anchor__flag" aria-hidden="true">
-        🏁
-      </span>
     </div>
   );
 }
