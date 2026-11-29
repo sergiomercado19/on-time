@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { AnchorRow } from './components/AnchorRow';
 import { BottomBar } from './components/BottomBar';
 import { ConfirmDialog } from './components/ConfirmDialog';
@@ -88,12 +88,15 @@ export default function App() {
     [actions],
   );
 
-  // Chips sit just above the on-screen keyboard (iOS) or above the pinned footer otherwise.
-  const chipsBottom = (keyboardInset > 0 ? keyboardInset : footerHeight) + 8;
+  // Floating UI sits just above the on-screen keyboard (iOS) or above the pinned footer otherwise.
+  const overlayBottom = keyboardInset > 0 ? keyboardInset : footerHeight;
+  const chipsBottom = overlayBottom + 8;
   const focusedStillExists = focusedDurationId !== null && active.steps.some((s) => s.id === focusedDurationId);
+  // Stack toasts above the quick-adjust chips (~56px tall) when they're showing.
+  const toastBottom = overlayBottom + (focusedStillExists ? 64 : 0);
 
   return (
-    <div className="app">
+    <div className="app" style={{ '--toast-bottom': `${toastBottom}px` } as CSSProperties}>
       <header className="app__header">
         <div className="app__brand">
           <img className="app__logo" src="/favicon.svg" alt="" width="28" height="28" />

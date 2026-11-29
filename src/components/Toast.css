@@ -2,13 +2,13 @@
   position: fixed;
   z-index: 50;
   inset-inline: 0;
-  top: calc(env(safe-area-inset-top) + var(--space-3));
+  bottom: calc(var(--toast-bottom, env(safe-area-inset-bottom)) + var(--space-3));
   display: flex;
   justify-content: center;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(-0.5rem);
-  transition: opacity 160ms ease, transform 160ms ease;
+  transform: translateY(0.5rem);
+  transition: opacity 160ms ease, transform 160ms ease, bottom 160ms ease;
 }
 
 .toast[data-visible] {
