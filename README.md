@@ -36,7 +36,7 @@ needs a secure context, so the app includes a fallback for plain-http LAN testin
 - **Schedule versions** — tab bar with create, inline rename, 1-tap duplicate, and delete.
 - **Summary banner** — start time, total duration, and a **Remind me** button that exports an `.ics` calendar reminder.
 - **Live Now** — checks the clock every 15 s and highlights the step in progress.
-- **Settings** (gear, top right) — theme (System / Light / Dark), 12- or 24-hour time, default step duration,
+- **Settings** (gear, top right) — colour palette (Noir / Rosé / Azure), theme (System / Light / Dark), 12- or 24-hour time, default step duration,
   quick-adjust chip amounts, reminder alert lead time, and backup export / import / reset.
 - **Offline-first PWA** — `vite-plugin-pwa` manifest (`display: standalone`) and Workbox precaching.
 - All state persists to `localStorage` (`ontime:state:v1`); see [Starting data](#starting-data) for the first launch.

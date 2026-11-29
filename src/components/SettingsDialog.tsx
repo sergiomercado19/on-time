@@ -1,7 +1,7 @@
 import { useId, useRef, useState, type CSSProperties, type ChangeEvent, type ReactNode } from 'react';
-import type { AppSettings, AppState, ThemePreference, TimeFormat } from '../types';
+import type { AppSettings, AppState, Palette, ThemePreference, TimeFormat } from '../types';
 import { USES_SAMPLE_DATA } from '../data/initialState';
-import { MAX_STEP_MINS, REMINDER_LEAD_OPTIONS } from '../data/settings';
+import { MAX_STEP_MINS, PALETTES, REMINDER_LEAD_OPTIONS } from '../data/settings';
 import { useSystemScheme } from '../hooks/useSystemScheme';
 import { exportBackup, parseBackup } from '../utils/backup';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -99,6 +99,16 @@ function SettingsBody({ settings, state, onClose, onChange, onImport, onReset, o
       </header>
       <div className="modal__body settings">
         <Section title="Appearance">
+          <Segmented<Palette>
+            label="Color"
+            value={settings.palette}
+            onChange={(palette) => onChange({ palette })}
+            options={(Object.keys(PALETTES) as Palette[]).map((key) => ({
+              value: key,
+              label: PALETTES[key].label,
+              swatch: PALETTES[key].swatch,
+            }))}
+          />
           <Segmented<ThemePreference>
             label="Theme"
             value={settings.theme}
@@ -288,7 +298,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 interface SegmentedProps<T extends string> {
   label: string;
   value: T;
-  options: { value: T; label: string; hint?: string }[];
+  options: { value: T; label: string; hint?: string; swatch?: { light: string; dark: string } }[];
   onChange: (value: T) => void;
 }
 
@@ -310,6 +320,13 @@ function Segmented<T extends string>({ label, value, options, onChange }: Segmen
               onChange={() => onChange(option.value)}
             />
             <span className="segmented__text">
+              {option.swatch && (
+                <span
+                  className="segmented__swatch"
+                  aria-hidden="true"
+                  style={{ '--swatch-light': option.swatch.light, '--swatch-dark': option.swatch.dark } as CSSProperties}
+                />
+              )}
               {option.label}
               {option.hint && <span className="segmented__hint">{option.hint}</span>}
             </span>

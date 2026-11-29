@@ -14,7 +14,8 @@ describe('normalizeSettings', () => {
   });
 
   it('replaces invalid values instead of keeping them', () => {
-    const result = normalizeSettings({ theme: 'neon', defaultDurationMins: -3, quickAdjustMins: [0, 500, 'x'], reminderLeadMins: 7 });
+    const result = normalizeSettings({ palette: 'neon', theme: 'neon', defaultDurationMins: -3, quickAdjustMins: [0, 500, 'x'], reminderLeadMins: 7 });
+    expect(result.palette).toBe('azure');
     expect(result.theme).toBe('system');
     expect(result.defaultDurationMins).toBe(1);
     expect(result.quickAdjustMins).toEqual([-5, 120, 10]);

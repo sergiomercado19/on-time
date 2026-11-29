@@ -1,18 +1,19 @@
+/* Base tokens are the Azure palette (the default); [data-palette] overrides below swap the colours. */
 :root {
   /* Follows the system by default; the in-app Appearance setting pins it via <meta name="color-scheme">. */
   color-scheme: light dark;
 
-  --bg-primary: light-dark(#f8fafc, #0b1120);
-  --bg-secondary: light-dark(#f1f5f9, #111827);
+  --bg-primary: light-dark(#eef7fd, #0b1120);
+  --bg-secondary: light-dark(#e1f0fb, #111827);
   --surface-card: light-dark(#ffffff, #131c2e);
   --surface-elevated: light-dark(#ffffff, #1a2438);
   --text-primary: light-dark(#0f172a, #f1f5f9);
   --text-secondary: light-dark(#475569, #a5b4c8);
   --text-tertiary: light-dark(#64748b, #7c8ba1);
-  --border-subtle: light-dark(#e2e8f0, #233047);
-  --border-strong: light-dark(#cbd5e1, #33425c);
+  --border-subtle: light-dark(#d3e7f6, #233047);
+  --border-strong: light-dark(#b6d5ec, #33425c);
   --accent-color: light-dark(#0369a1, #38bdf8);
-  --accent-soft: light-dark(#e0f2fe, rgb(56 189 248 / 0.14));
+  --accent-soft: light-dark(#d6ecfb, rgb(56 189 248 / 0.14));
   --accent-contrast: light-dark(#ffffff, #062033);
   --accent-on-dark: light-dark(#7dd3fc, #0369a1);
   --danger-color: light-dark(#b91c1c, #f87171);
@@ -47,4 +48,48 @@
   &:has(> head > meta[name='color-scheme'][content='dark']) {
     color-scheme: dark;
   }
+}
+
+/*
+ * Colour palettes, picked in Settings and set on <html data-palette> (before first paint by index.html).
+ * Keep the bg-primary values in sync with PALETTES in src/data/settings.ts (swatches + status bar).
+ */
+:root[data-palette='noir'] {
+  --bg-primary: light-dark(#ffffff, #000000);
+  --bg-secondary: light-dark(#f4f4f5, #0f0f10);
+  --surface-card: light-dark(#ffffff, #161617);
+  --surface-elevated: light-dark(#ffffff, #1e1e20);
+  --text-primary: light-dark(#0a0a0a, #fafafa);
+  --text-secondary: light-dark(#52525b, #a1a1aa);
+  --text-tertiary: light-dark(#6b6b73, #8b8b94);
+  --border-subtle: light-dark(#e4e4e7, #27272a);
+  --border-strong: light-dark(#d4d4d8, #3f3f46);
+  --accent-color: light-dark(#0a0a0a, #fafafa);
+  --accent-soft: light-dark(#f0f0f1, rgb(255 255 255 / 0.1));
+  --accent-contrast: light-dark(#ffffff, #0a0a0a);
+  --accent-on-dark: light-dark(#e4e4e7, #27272a);
+  --banner-bg: light-dark(#0a0a0a, #1e1e20);
+  --banner-text: #fafafa;
+  --toast-bg: light-dark(#0a0a0a, #fafafa);
+  --toast-text: light-dark(#fafafa, #0a0a0a);
+}
+
+:root[data-palette='rose'] {
+  --bg-primary: light-dark(#fdf2f6, #1f0610);
+  --bg-secondary: light-dark(#fbe6ee, #2a0a17);
+  --surface-card: light-dark(#ffffff, #34101f);
+  --surface-elevated: light-dark(#ffffff, #3e1527);
+  --text-primary: light-dark(#3b0a1f, #fdeef4);
+  --text-secondary: light-dark(#7a4358, #e3b3c6);
+  --text-tertiary: light-dark(#8c566b, #c58ea5);
+  --border-subtle: light-dark(#f5d3e0, #4d1a2f);
+  --border-strong: light-dark(#ebb6ca, #67263f);
+  --accent-color: light-dark(#be185d, #f9a8d4);
+  --accent-soft: light-dark(#fce4ef, rgb(249 168 212 / 0.14));
+  --accent-contrast: light-dark(#ffffff, #3b0a1f);
+  --accent-on-dark: light-dark(#f9a8d4, #9d174d);
+  --banner-bg: light-dark(#831843, #5b1028);
+  --banner-text: #fff1f7;
+  --toast-bg: light-dark(#3b0a1f, #fdeef4);
+  --toast-text: light-dark(#fff1f7, #3b0a1f);
 }

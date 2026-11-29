@@ -184,6 +184,16 @@
   transition: color 240ms ease;
 }
 
+/* Light and dark backgrounds of a palette, split along the diagonal. */
+.segmented__swatch {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-bottom: 0.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--swatch-light) 50%, var(--swatch-dark) 50%);
+}
+
 .segmented__hint {
   color: var(--text-tertiary);
   font-size: 0.75rem;
@@ -195,7 +205,17 @@
   color: var(--accent-contrast);
 }
 
-.segmented__option input:checked + .segmented__text .segmented__hint {
+.segmented__option input:checked + .segmented__text /* Light and dark backgrounds of a palette, split along the diagonal. */
+.segmented__swatch {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-bottom: 0.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--swatch-light) 50%, var(--swatch-dark) 50%);
+}
+
+.segmented__hint {
   color: inherit;
   opacity: 0.8;
 }

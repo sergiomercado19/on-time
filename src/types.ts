@@ -22,9 +22,11 @@ export interface ComputedStep extends ActivityStep {
 }
 
 export type ThemePreference = 'system' | 'light' | 'dark';
+export type Palette = 'noir' | 'rose' | 'azure';
 export type TimeFormat = '12h' | '24h';
 
 export interface AppSettings {
+  palette: Palette;
   theme: ThemePreference;
   timeFormat: TimeFormat;
   defaultDurationMins: number;

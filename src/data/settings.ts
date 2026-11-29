@@ -1,9 +1,28 @@
-import type { AppSettings } from '../types';
+import type { AppSettings, Palette } from '../types';
 
 // index.html reads `theme` from this key before first paint; keep them in sync.
 export const SETTINGS_KEY = 'ontime:settings:v1';
 
+interface PaletteInfo {
+  label: string;
+  /** Page backgrounds, used for the status-bar theme-color. Keep in sync with --bg-primary in variables.css. */
+  light: string;
+  dark: string;
+  /**
+   * Settings swatch halves. The page backgrounds are all near-white / near-black, so the swatch uses each
+   * palette's signature tint instead (light-mode surfaces and the dark-mode banner).
+   */
+  swatch: { light: string; dark: string };
+}
+
+export const PALETTES: Record<Palette, PaletteInfo> = {
+  noir: { label: 'Noir', light: '#ffffff', dark: '#000000', swatch: { light: '#ffffff', dark: '#000000' } },
+  rose: { label: 'Rosé', light: '#fdf2f6', dark: '#1f0610', swatch: { light: '#f6c4d7', dark: '#5b1028' } },
+  azure: { label: 'Azure', light: '#eef7fd', dark: '#0b1120', swatch: { light: '#b6d5ec', dark: '#0c4a6e' } },
+};
+
 export const DEFAULT_SETTINGS: AppSettings = {
+  palette: 'azure',
   theme: 'system',
   timeFormat: '12h',
   defaultDurationMins: 10,
@@ -25,6 +44,7 @@ export function normalizeSettings(value: unknown): AppSettings {
   const v = (value && typeof value === 'object' ? value : {}) as Partial<Record<keyof AppSettings, unknown>>;
   const chips = Array.isArray(v.quickAdjustMins) && v.quickAdjustMins.length === 3 ? v.quickAdjustMins : [];
   return {
+    palette: typeof v.palette === 'string' && v.palette in PALETTES ? (v.palette as Palette) : DEFAULT_SETTINGS.palette,
     theme: v.theme === 'light' || v.theme === 'dark' ? v.theme : 'system',
     timeFormat: v.timeFormat === '24h' ? '24h' : '12h',
     defaultDurationMins: clampInt(v.defaultDurationMins, 1, MAX_STEP_MINS, DEFAULT_SETTINGS.defaultDurationMins),
