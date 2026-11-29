@@ -44,13 +44,16 @@
 .anchor__time input {
   -webkit-appearance: none;
   appearance: none;
+  /* Without native appearance iOS top-aligns the value; a matching line-height centres it vertically. */
+  line-height: calc(2.75rem - 2px);
   font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
-/* iOS centres the time value (and adds its own vertical offset) inside the field; align it like the Goal text. */
+/* iOS renders the value in its own inner box with a default margin and alignment. */
 .anchor__time input::-webkit-date-and-time-value {
   margin: 0;
-  text-align: left;
+  text-align: center;
 }
 
 .anchor input:focus {
