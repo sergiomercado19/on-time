@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
+import { useId, useRef, useState, type CSSProperties, type ChangeEvent, type ReactNode } from 'react';
 import type { AppSettings, AppState, ThemePreference, TimeFormat } from '../types';
 import { MAX_STEP_MINS, REMINDER_LEAD_OPTIONS } from '../data/settings';
 import { useSystemScheme } from '../hooks/useSystemScheme';
@@ -274,10 +274,12 @@ interface SegmentedProps<T extends string> {
 
 function Segmented<T extends string>({ label, value, options, onChange }: SegmentedProps<T>) {
   const name = useId();
+  const index = Math.max(0, options.findIndex((option) => option.value === value));
   return (
     <fieldset className="settings__row settings__fieldset">
       <legend className="settings__label">{label}</legend>
-      <div className="segmented">
+      <div className="segmented" style={{ '--count': options.length, '--index': index } as CSSProperties}>
+        <span className="segmented__indicator" aria-hidden="true" />
         {options.map((option) => (
           <label key={option.value} className="segmented__option">
             <input
