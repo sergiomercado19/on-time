@@ -29,6 +29,9 @@ need a secure context, so the app includes fallbacks for plain-http LAN testing.
 - **Live Now** — checks the clock every 15 s and highlights the step in progress.
 - **Offline-first PWA** — `vite-plugin-pwa` manifest (`display: standalone`) and Workbox precaching.
 - All state persists to `localStorage` (`ontime:state:v1`), seeded with sample schedules on first launch.
+  Once installed, the app requests [persistent storage](https://developer.mozilla.org/docs/Web/API/StorageManager/persist)
+  so the browser won't evict it under storage pressure, and open windows (installed app + browser tab) stay in sync.
+  On iOS, the home-screen app has its own storage, separate from Safari, so data entered in a Safari tab won't carry over.
 
 ## Project layout
 
