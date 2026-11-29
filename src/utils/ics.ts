@@ -1,5 +1,6 @@
-import type { ScheduleVersion } from '../types';
-import { computeStartTimes, formatTime12, parseHHmm, totalDuration } from './time';
+import type { ScheduleVersion, TimeFormat } from '../types';
+import { downloadFile } from './download';
+import { computeStartTimes, formatTime, parseHHmm, totalDuration } from './time';
 
 function pad(n: number): string {
   return String(n).padStart(2, '0');
@@ -30,13 +31,20 @@ export function nextStartDate(schedule: ScheduleVersion, now = new Date()): Date
   return start;
 }
 
-export function buildIcs(schedule: ScheduleVersion, now = new Date()): string {
+export interface IcsOptions {
+  now?: Date;
+  /** Minutes before the start time that the alarm fires; 0 alerts at the start time. */
+  leadMins?: number;
+  timeFormat?: TimeFormat;
+}
+
+export function buildIcs(schedule: ScheduleVersion, { now = new Date(), leadMins = 0, timeFormat = '12h' }: IcsOptions = {}): string {
   const start = nextStartDate(schedule, now);
   const end = new Date(start.getTime() + totalDuration(schedule.steps) * 60_000);
   const plan = computeStartTimes(schedule.anchorTime, schedule.steps);
   const description = [
-    ...plan.map((s) => `${formatTime12(s.startMins)} — ${s.label} (${s.durationMins}m)`),
-    `${formatTime12(parseHHmm(schedule.anchorTime))} — ${schedule.anchorLabel}`,
+    ...plan.map((s) => `${formatTime(s.startMins, timeFormat)} — ${s.label} (${s.durationMins}m)`),
+    `${formatTime(parseHHmm(schedule.anchorTime), timeFormat)} — ${schedule.anchorLabel}`,
   ].join('\n');
 
   const lines = [
@@ -53,8 +61,8 @@ export function buildIcs(schedule: ScheduleVersion, now = new Date()): string {
     `DESCRIPTION:${escapeText(description)}`,
     'BEGIN:VALARM',
     'ACTION:DISPLAY',
-    `DESCRIPTION:${escapeText(`Time to start — ${schedule.anchorLabel}`)}`,
-    'TRIGGER:PT0M',
+    `DESCRIPTION:${escapeText(leadMins > 0 ? `Start in ${leadMins} min — ${schedule.anchorLabel}` : `Time to start — ${schedule.anchorLabel}`)}`,
+    leadMins > 0 ? `TRIGGER:-PT${leadMins}M` : 'TRIGGER:PT0M',
     'END:VALARM',
     'END:VEVENT',
     'END:VCALENDAR',
@@ -62,14 +70,7 @@ export function buildIcs(schedule: ScheduleVersion, now = new Date()): string {
   return lines.join('\r\n') + '\r\n';
 }
 
-export function downloadIcs(schedule: ScheduleVersion): void {
-  const blob = new Blob([buildIcs(schedule)], { type: 'text/calendar;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `${schedule.name.replace(/[^\w\- ]+/g, '').trim() || 'ontime'}.ics`;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+export function downloadIcs(schedule: ScheduleVersion, options: IcsOptions = {}): void {
+  const name = schedule.name.replace(/[^\w\- ]+/g, '').trim() || 'ontime';
+  downloadFile(`${name}.ics`, buildIcs(schedule, options), 'text/calendar;charset=utf-8');
 }

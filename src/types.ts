@@ -27,3 +27,14 @@ export interface AppState {
 export interface ComputedStep extends ActivityStep {
   startMins: number; // minutes from midnight, 0–1439
 }
+
+export type ThemePreference = 'system' | 'light' | 'dark';
+export type TimeFormat = '12h' | '24h';
+
+export interface AppSettings {
+  theme: ThemePreference;
+  timeFormat: TimeFormat;
+  defaultDurationMins: number;
+  quickAdjustMins: [number, number, number];
+  reminderLeadMins: number; // 0 = alert at start time
+}

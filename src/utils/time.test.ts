@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { computeStartTimes, findLiveStepIndex, formatDuration, formatTime12, parseHHmm } from './time';
-import { nextStartDate } from './ics';
+import { computeStartTimes, findLiveStepIndex, formatDuration, formatTime, formatTime12, parseHHmm } from './time';
+import { buildIcs, nextStartDate } from './ics';
 
 const step = (id: string, durationMins: number) => ({ id, label: id, durationMins });
 
@@ -42,5 +42,28 @@ describe('nextStartDate', () => {
     const now = new Date(2026, 0, 10, 20, 0);
     const start = nextStartDate(schedule, now);
     expect([start.getDate(), start.getHours(), start.getMinutes()]).toEqual([10, 23, 30]);
+  });
+});
+
+describe('formatTime', () => {
+  it('formats 24-hour times with leading zeros', () => {
+    expect(formatTime(parseHHmm('06:55'), '24h')).toBe('06:55');
+    expect(formatTime(parseHHmm('23:05'), '24h')).toBe('23:05');
+    expect(formatTime(parseHHmm('23:05'), '12h')).toBe('11:05 PM');
+  });
+});
+
+describe('buildIcs reminder lead', () => {
+  const schedule = { id: 's', name: 'Office', anchorLabel: 'Arrive', anchorTime: '08:00', steps: [step('a', 30)] };
+  const now = new Date(2026, 0, 10, 6, 0);
+
+  it('alerts at the start time by default', () => {
+    expect(buildIcs(schedule, { now })).toContain('TRIGGER:PT0M');
+  });
+
+  it('alerts the chosen number of minutes before the start', () => {
+    const ics = buildIcs(schedule, { now, leadMins: 15 });
+    expect(ics).toContain('TRIGGER:-PT15M');
+    expect(ics).toContain('DTSTART:20260110T073000');
   });
 });

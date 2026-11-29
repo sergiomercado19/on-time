@@ -1,4 +1,4 @@
-import type { ActivityStep, ComputedStep } from '../types';
+import type { ActivityStep, ComputedStep, TimeFormat } from '../types';
 
 export const MINUTES_PER_DAY = 1440;
 
@@ -24,6 +24,14 @@ export function formatTime12(mins: number): string {
   const h24 = Math.floor(m / 60);
   const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
   return `${h12}:${String(m % 60).padStart(2, '0')} ${h24 < 12 ? 'AM' : 'PM'}`;
+}
+
+export function formatTime24(mins: number): string {
+  return toHHmm(mins);
+}
+
+export function formatTime(mins: number, format: TimeFormat): string {
+  return format === '24h' ? formatTime24(mins) : formatTime12(mins);
 }
 
 export function formatDuration(totalMins: number): string {
