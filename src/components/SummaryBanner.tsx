@@ -1,6 +1,7 @@
 import type { TimeFormat } from '../types';
 import { formatDuration, formatTime, parseHHmm } from '../utils/time';
 import { Icon } from './icons';
+import { Tooltip } from './Tooltip';
 import './SummaryBanner.css';
 
 interface SummaryBannerProps {
@@ -37,15 +38,12 @@ export function SummaryBanner({
         </p>
       </div>
       <div className="summary__actions">
-        <button
-          type="button"
-          className="summary__btn"
-          onClick={onExportIcs}
-          title="Add a reminder for your start time to your calendar"
-        >
-          <Icon name="alarm_add" />
-          <span>Remind me</span>
-        </button>
+        <Tooltip text="Add a reminder for your start time to your calendar">
+          <button type="button" className="summary__btn" onClick={onExportIcs}>
+            <Icon name="alarm_add" />
+            <span>Remind me</span>
+          </button>
+        </Tooltip>
       </div>
     </section>
   );

@@ -11,6 +11,7 @@ import { SummaryBanner } from './components/SummaryBanner';
 import { Toast } from './components/Toast';
 import { Icon } from './components/icons';
 import { Logo } from './components/Logo';
+import { Tooltip } from './components/Tooltip';
 import { useAppState } from './hooks/useAppState';
 import { useKeyboardInset } from './hooks/useKeyboardInset';
 import { useNowMinutes } from './hooks/useNow';
@@ -100,15 +101,11 @@ export default function App() {
         <div className="app__brand">
           <Logo />
           <span className="app__title">OnTime</span>
-          <button
-            type="button"
-            className="app__settings"
-            onClick={() => setDialog('settings')}
-            aria-label="Settings"
-            title="Settings"
-          >
-            <Icon name="settings" />
-          </button>
+          <Tooltip text="Settings" className="app__settings-anchor">
+            <button type="button" className="app__settings" onClick={() => setDialog('settings')} aria-label="Settings">
+              <Icon name="settings" />
+            </button>
+          </Tooltip>
         </div>
         <ScheduleTabs
           schedules={state.schedules}

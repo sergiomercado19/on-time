@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { ScheduleVersion } from '../types';
 import { Icon } from './icons';
+import { Tooltip } from './Tooltip';
 import './ScheduleTabs.css';
 
 interface ScheduleTabsProps {
@@ -34,9 +35,11 @@ export function ScheduleTabs({ schedules, activeId, onSelect, onCreate }: Schedu
 
   return (
     <nav className="tabs" aria-label="Schedules">
-      <button type="button" className="tabs__new" onClick={onCreate} aria-label="New schedule" title="New schedule">
-        <Icon name="add" />
-      </button>
+      <Tooltip text="New schedule">
+        <button type="button" className="tabs__new" onClick={onCreate} aria-label="New schedule">
+          <Icon name="add" />
+        </button>
+      </Tooltip>
       <div ref={scrollerRef} className="tabs__scroller" role="tablist" aria-label="Schedule versions" onKeyDown={onKeyDown}>
         {schedules.map((schedule) => {
           const selected = schedule.id === activeId;

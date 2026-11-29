@@ -1,4 +1,5 @@
 import { Icon } from './icons';
+import { Tooltip } from './Tooltip';
 import './ScheduleToolbar.css';
 
 interface ScheduleToolbarProps {
@@ -25,25 +26,22 @@ export function ScheduleToolbar({ name, canDelete, onRename, onDuplicate, onDele
           if (e.key === 'Enter' && !e.nativeEvent.isComposing) e.currentTarget.blur();
         }}
       />
-      <button
-        type="button"
-        className="toolbar__btn"
-        onClick={onDuplicate}
-        aria-label="Duplicate schedule"
-        title="Duplicate schedule"
-      >
-        <Icon name="content_copy" />
-      </button>
-      <button
-        type="button"
-        className="toolbar__btn toolbar__btn--danger"
-        onClick={onDelete}
-        disabled={!canDelete}
-        aria-label="Delete schedule"
-        title={canDelete ? 'Delete schedule' : 'Keep at least one schedule'}
-      >
-        <Icon name="delete" />
-      </button>
+      <Tooltip text="Duplicate schedule">
+        <button type="button" className="toolbar__btn" onClick={onDuplicate} aria-label="Duplicate schedule">
+          <Icon name="content_copy" />
+        </button>
+      </Tooltip>
+      <Tooltip text={canDelete ? 'Delete schedule' : 'Keep at least one schedule'}>
+        <button
+          type="button"
+          className="toolbar__btn toolbar__btn--danger"
+          onClick={onDelete}
+          disabled={!canDelete}
+          aria-label="Delete schedule"
+        >
+          <Icon name="delete" />
+        </button>
+      </Tooltip>
     </div>
   );
 }

@@ -1,0 +1,72 @@
+.tooltip-anchor {
+  display: inline-flex;
+  flex: none;
+}
+
+/* Reset the UA popover centring; position comes from inline top/left. */
+.tooltip {
+  position: fixed;
+  inset: auto;
+  max-width: min(16rem, calc(100vw - 1rem));
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  overflow: visible;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(var(--tooltip-shift, 4px)) scale(0.97);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease,
+    overlay 140ms allow-discrete,
+    display 140ms allow-discrete;
+}
+
+.tooltip[data-side='below'] {
+  --tooltip-shift: -4px;
+}
+
+.tooltip:popover-open {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .tooltip:popover-open {
+    opacity: 0;
+    transform: translateY(var(--tooltip-shift, 4px)) scale(0.97);
+  }
+}
+
+/* Arrow pointing at the trigger. */
+.tooltip::after {
+  content: '';
+  position: absolute;
+  left: var(--arrow-left, 50%);
+  top: 100%;
+  border: 6px solid transparent;
+  border-top-color: var(--toast-bg);
+  transform: translateX(-50%);
+}
+
+.tooltip[data-side='below']::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: var(--toast-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip,
+  .tooltip[data-side='below'] {
+    --tooltip-shift: 0;
+    transform: none;
+  }
+}
