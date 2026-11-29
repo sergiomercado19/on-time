@@ -17,7 +17,7 @@ npm test         # unit tests for the reverse-time math
 
 - **Dev** (`npm run dev`): the first launch on an origin is seeded with sample schedules
   ([`src/data/seed.ts`](src/data/seed.ts)), and Settings offers **Reset to sample data** to get them back.
-- **Production** (`npm run build`): a fresh install starts with one empty schedule, and Settings offers
+- **Production** (`npm run build`): a fresh install starts with one schedule containing a few example steps, and Settings offers
   **Erase all data** instead. The sample data isn't included in the production bundle.
 
 Both live in [`src/data/initialState.ts`](src/data/initialState.ts), switched on `import.meta.env.DEV`.

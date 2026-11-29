@@ -39,7 +39,7 @@ const RESET_COPY = USES_SAMPLE_DATA
   : {
       action: 'Erase all data',
       title: 'Erase all data?',
-      message: 'All your schedules will be deleted and you’ll start again with one empty schedule.',
+      message: 'All your schedules will be deleted and you’ll start again with a single starter schedule.',
       confirm: 'Erase',
       done: 'All data erased',
     };
