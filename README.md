@@ -13,8 +13,8 @@ npm run preview  # serve the production build
 npm test         # unit tests for the reverse-time math
 ```
 
-To test on a phone on the same network, run `npm run dev -- --host`. Clipboard and `crypto.randomUUID`
-need a secure context, so the app includes fallbacks for plain-http LAN testing.
+To test on a phone on the same network, run `npm run dev -- --host`. `crypto.randomUUID`
+needs a secure context, so the app includes a fallback for plain-http LAN testing.
 
 ## Features
 
@@ -25,7 +25,7 @@ need a secure context, so the app includes fallbacks for plain-http LAN testing.
 - **Drag-and-drop** reordering via `@dnd-kit` (pointer, touch, and keyboard sensors).
 - **Schedule versions** — tab bar with create, inline rename, 1-tap duplicate, and delete.
 - **Routines library** — save all or some steps as a routine; insert unlinked copies from a bottom sheet.
-- **Summary banner** — start time, total duration, copy-to-clipboard, and `.ics` alarm export.
+- **Summary banner** — start time, total duration, and `.ics` alarm export.
 - **Live Now** — checks the clock every 15 s and highlights the step in progress.
 - **Offline-first PWA** — `vite-plugin-pwa` manifest (`display: standalone`) and Workbox precaching.
 - All state persists to `localStorage` (`ontime:state:v1`), seeded with sample schedules on first launch.

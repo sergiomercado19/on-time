@@ -66,9 +66,3 @@
 .summary__btn:active {
   transform: scale(0.96);
 }
-
-.summary__btn[data-copied] {
-  background: var(--success-color);
-  border-color: var(--success-color);
-  color: #fff;
-}

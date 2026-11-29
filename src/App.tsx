@@ -14,7 +14,6 @@ import { useAppState } from './hooks/useAppState';
 import { useKeyboardInset } from './hooks/useKeyboardInset';
 import { useNowMinutes } from './hooks/useNow';
 import { useToast } from './hooks/useToast';
-import { copyText } from './utils/clipboard';
 import { downloadIcs } from './utils/ics';
 import { computeStartTimes, findLiveStepIndex, formatTime12, parseHHmm, totalDuration } from './utils/time';
 import './App.css';
@@ -30,8 +29,6 @@ export default function App() {
   const [dialog, setDialog] = useState<DialogName>(null);
   const [focusedDurationId, setFocusedDurationId] = useState<string | null>(null);
   const [autoFocusStepId, setAutoFocusStepId] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-  const copiedTimer = useRef<number | undefined>(undefined);
 
   const footerRef = useRef<HTMLElement>(null);
   const [footerHeight, setFooterHeight] = useState(0);
@@ -51,24 +48,12 @@ export default function App() {
 
   useEffect(() => {
     setFocusedDurationId(null);
-    setCopied(false);
   }, [active.id]);
-
-  useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
 
   // The new row has focused itself by now; clear so remounts (tab switch, undo) don't steal focus.
   useEffect(() => {
     if (autoFocusStepId) setAutoFocusStepId(null);
   }, [autoFocusStepId]);
-
-  const handleCopy = async () => {
-    const text = formatTime12(startMins ?? parseHHmm(active.anchorTime));
-    const ok = await copyText(text);
-    window.clearTimeout(copiedTimer.current);
-    setCopied(ok);
-    showToast(ok ? `Copied! ${text}` : 'Copy failed');
-    if (ok) copiedTimer.current = window.setTimeout(() => setCopied(false), 2000);
-  };
 
   const handleExportIcs = () => {
     downloadIcs(active);
@@ -141,8 +126,6 @@ export default function App() {
           totalMins={totalMins}
           anchorLabel={active.anchorLabel}
           anchorTime12={anchorTime12}
-          copied={copied}
-          onCopy={handleCopy}
           onExportIcs={handleExportIcs}
         />
         <ScheduleTable
