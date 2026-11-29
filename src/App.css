@@ -1,8 +1,11 @@
-/* Pinned to the viewport edges rather than height: 100dvh, which iOS (standalone PWAs and Safari's
-   floating toolbar) can report shorter than the screen, leaving a gap below the footer. */
+/* Pinned to the top with a JS-measured height (see utils/appHeight.ts): 100dvh and even inset: 0 can come
+   up short on iOS, especially in the installed app, leaving a blank band below the footer. */
 .app {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--app-height, 100%);
   display: flex;
   flex-direction: column;
   max-width: 40rem;
