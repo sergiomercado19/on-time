@@ -28,11 +28,24 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+.modal--fullscreen {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow-y: auto;
+}
+
 .modal[open] {
   animation: modal-in 180ms ease-out;
 }
 
-.modal--sheet[open] {
+.modal--sheet[open],
+.modal--fullscreen[open] {
   animation-name: sheet-in;
 }
 
@@ -46,7 +59,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .modal[open],
-  .modal--sheet[open] {
+  .modal--sheet[open],
+  .modal--fullscreen[open] {
     animation: fade-in 120ms ease-out;
   }
   @keyframes fade-in {

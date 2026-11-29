@@ -5,7 +5,7 @@ interface ModalProps {
   open: boolean;
   onClose: () => void;
   labelledBy: string;
-  variant?: 'center' | 'sheet';
+  variant?: 'center' | 'sheet' | 'fullscreen';
   children: ReactNode;
 }
 
@@ -20,6 +20,10 @@ export function Modal({ open, onClose, labelledBy, variant = 'center', children 
     if (!dialog) return;
     if (open && !dialog.open) {
       dialog.showModal();
+      // The <dialog> persists between openings and keeps its scroll offset. A closed dialog isn't
+      // rendered, so it can't be scrolled then; reset here so every close (Done, Esc, back, outside
+      // tap) leads to a fresh, top-scrolled panel next time.
+      dialog.scrollTop = 0;
       // React's autoFocus calls focus() before showModal; focus the marked control once the dialog is open.
       dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus();
     } else if (!open && dialog.open) {
@@ -32,6 +36,8 @@ export function Modal({ open, onClose, labelledBy, variant = 'center', children 
     if (!dialog || supportsClosedBy) return;
     // Light-dismiss fallback for browsers without `closedby` (Safari): press and release outside the box.
     const outside = (e: PointerEvent) => {
+      // Events from a nested dialog (e.g. a confirm step) bubble here too; they aren't outside clicks.
+      if ((e.target as Element).closest('dialog') !== dialog) return false;
       const r = dialog.getBoundingClientRect();
       return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
     };
@@ -53,7 +59,10 @@ export function Modal({ open, onClose, labelledBy, variant = 'center', children 
       ref={ref}
       className={`modal modal--${variant}`}
       aria-labelledby={labelledBy}
-      onClose={onClose}
+      onClose={(e) => {
+        // React bubbles a nested dialog's close event to this handler; only react to our own.
+        if (e.target === e.currentTarget) onClose();
+      }}
       {...({ closedby: 'any' } as Record<string, string>)}
     >
       {open && children}
