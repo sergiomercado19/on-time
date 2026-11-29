@@ -34,6 +34,9 @@ export function ScheduleTabs({ schedules, activeId, onSelect, onCreate }: Schedu
 
   return (
     <nav className="tabs" aria-label="Schedules">
+      <button type="button" className="tabs__new" onClick={onCreate} aria-label="New schedule" title="New schedule">
+        <Icon name="add" />
+      </button>
       <div ref={scrollerRef} className="tabs__scroller" role="tablist" aria-label="Schedule versions" onKeyDown={onKeyDown}>
         {schedules.map((schedule) => {
           const selected = schedule.id === activeId;
@@ -54,9 +57,6 @@ export function ScheduleTabs({ schedules, activeId, onSelect, onCreate }: Schedu
           );
         })}
       </div>
-      <button type="button" className="tabs__new" onClick={onCreate} aria-label="New schedule">
-        <Icon name="add" />
-      </button>
     </nav>
   );
 }
