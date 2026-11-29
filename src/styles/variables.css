@@ -26,6 +26,15 @@
   --toast-text: light-dark(#f8fafc, #0f172a);
   --backdrop: light-dark(rgb(15 23 42 / 0.45), rgb(0 0 0 / 0.6));
 
+  /* Logo (Azure = the original public/favicon.svg colours). */
+  --logo-tile: #0f172a;
+  --logo-ring-start: #7dd3fc;
+  --logo-ring-end: #0284c7;
+  --logo-tick: #e0f2fe;
+  --logo-tick-muted: #334155;
+  --logo-hands: #f8fafc;
+  --logo-pivot: #38bdf8;
+
   --shadow-sm: 0 1px 2px light-dark(rgb(15 23 42 / 0.08), rgb(0 0 0 / 0.4));
   --shadow-lg: 0 10px 30px light-dark(rgb(15 23 42 / 0.18), rgb(0 0 0 / 0.5));
 
@@ -72,6 +81,15 @@
   --banner-text: #fafafa;
   --toast-bg: light-dark(#0a0a0a, #fafafa);
   --toast-text: light-dark(#fafafa, #0a0a0a);
+
+  /* Inverts with the scheme, like the Noir accent: black tile on light, white tile on dark. */
+  --logo-tile: light-dark(#0a0a0a, #fafafa);
+  --logo-ring-start: light-dark(#ffffff, #0a0a0a);
+  --logo-ring-end: light-dark(#a1a1aa, #52525b);
+  --logo-tick: light-dark(#ffffff, #0a0a0a);
+  --logo-tick-muted: light-dark(#3f3f46, #d4d4d8);
+  --logo-hands: light-dark(#ffffff, #0a0a0a);
+  --logo-pivot: light-dark(#d4d4d8, #3f3f46);
 }
 
 :root[data-palette='rose'] {
@@ -92,4 +110,13 @@
   --banner-text: #fff1f7;
   --toast-bg: light-dark(#3b0a1f, #fdeef4);
   --toast-text: light-dark(#fff1f7, #3b0a1f);
+
+  /* Raspberry tile on blush, burgundy tile on the dark background. */
+  --logo-tile: light-dark(#831843, #5b1028);
+  --logo-ring-start: #fbcfe8;
+  --logo-ring-end: light-dark(#f472b6, #ec4899);
+  --logo-tick: #fdf2f8;
+  --logo-tick-muted: light-dark(#a8325f, #7a2140);
+  --logo-hands: #fff1f7;
+  --logo-pivot: #f9a8d4;
 }

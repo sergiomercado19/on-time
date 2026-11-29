@@ -10,6 +10,7 @@ import { ScheduleToolbar } from './components/ScheduleToolbar';
 import { SummaryBanner } from './components/SummaryBanner';
 import { Toast } from './components/Toast';
 import { Icon } from './components/icons';
+import { Logo } from './components/Logo';
 import { useAppState } from './hooks/useAppState';
 import { useKeyboardInset } from './hooks/useKeyboardInset';
 import { useNowMinutes } from './hooks/useNow';
@@ -97,7 +98,7 @@ export default function App() {
     <div className="app" style={{ '--toast-bottom': `${toastBottom}px` } as CSSProperties}>
       <header className="app__header">
         <div className="app__brand">
-          <img className="app__logo" src="/favicon.svg" alt="" width="28" height="28" />
+          <Logo />
           <span className="app__title">OnTime</span>
           <button
             type="button"

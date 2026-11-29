@@ -1,0 +1,15 @@
+.logo {
+  display: block;
+  flex: none;
+}
+
+.logo__tile { fill: var(--logo-tile); }
+.logo__ring-start { stop-color: var(--logo-ring-start); }
+.logo__ring-end { stop-color: var(--logo-ring-end); }
+.logo__tick { stroke: var(--logo-tick); }
+.logo__tick-muted { stroke: var(--logo-tick-muted); }
+.logo__hands { stroke: var(--logo-hands); }
+.logo__pivot {
+  fill: var(--logo-pivot);
+  stroke: var(--logo-tile);
+}

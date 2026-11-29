@@ -20,12 +20,6 @@
   padding: var(--space-3) var(--space-4) 0;
 }
 
-.app__logo {
-  display: block;
-  width: 1.75rem;
-  height: 1.75rem;
-}
-
 .app__settings {
   display: grid;
   place-items: center;
