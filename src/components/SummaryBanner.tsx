@@ -1,4 +1,5 @@
-import { formatDuration, formatTime12 } from '../utils/time';
+import type { TimeFormat } from '../types';
+import { formatDuration, formatTime, parseHHmm } from '../utils/time';
 import { Icon } from './icons';
 import './SummaryBanner.css';
 
@@ -6,7 +7,8 @@ interface SummaryBannerProps {
   startMins: number | null;
   totalMins: number;
   anchorLabel: string;
-  anchorTime12: string;
+  anchorTime: string;
+  timeFormat: TimeFormat;
   onExportIcs: () => void;
 }
 
@@ -14,10 +16,12 @@ export function SummaryBanner({
   startMins,
   totalMins,
   anchorLabel,
-  anchorTime12,
+  anchorTime,
+  timeFormat,
   onExportIcs,
 }: SummaryBannerProps) {
-  const startText = startMins === null ? anchorTime12 : formatTime12(startMins);
+  const anchorText = formatTime(parseHHmm(anchorTime), timeFormat);
+  const startText = startMins === null ? anchorText : formatTime(startMins, timeFormat);
   return (
     <section className="summary" aria-label="Schedule summary">
       <div className="summary__main">
@@ -28,7 +32,7 @@ export function SummaryBanner({
           <span>{formatDuration(totalMins)} total</span>
           <span aria-hidden="true"> · </span>
           <span>
-            {anchorLabel || 'Target'} {anchorTime12}
+            {anchorLabel || 'Target'} {anchorText}
           </span>
         </p>
       </div>

@@ -1,31 +1,26 @@
 import './QuickAdjustChips.css';
 
 interface QuickAdjustChipsProps {
+  values: readonly number[];
   bottomOffset: number;
   onAdjust: (delta: number) => void;
 }
 
-const CHIPS = [
-  { delta: -5, label: '−5m', aria: 'Subtract 5 minutes' },
-  { delta: 5, label: '+5m', aria: 'Add 5 minutes' },
-  { delta: 10, label: '+10m', aria: 'Add 10 minutes' },
-];
-
-export function QuickAdjustChips({ bottomOffset, onAdjust }: QuickAdjustChipsProps) {
+export function QuickAdjustChips({ values, bottomOffset, onAdjust }: QuickAdjustChipsProps) {
   return (
     <div className="chips" style={{ bottom: bottomOffset }} role="toolbar" aria-label="Quick adjust duration">
-      {CHIPS.map((chip) => (
+      {values.map((delta, index) => (
         <button
-          key={chip.delta}
+          key={index}
           type="button"
           className="chips__chip"
-          aria-label={chip.aria}
+          aria-label={`${delta < 0 ? 'Subtract' : 'Add'} ${Math.abs(delta)} ${Math.abs(delta) === 1 ? 'minute' : 'minutes'}`}
           // Keep focus (and the keyboard) on the duration field while tapping a chip.
           onPointerDown={(e) => e.preventDefault()}
           onMouseDown={(e) => e.preventDefault()}
-          onClick={() => onAdjust(chip.delta)}
+          onClick={() => onAdjust(delta)}
         >
-          {chip.label}
+          {`${delta < 0 ? '−' : '+'}${Math.abs(delta)}m`}
         </button>
       ))}
     </div>

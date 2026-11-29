@@ -29,7 +29,7 @@ function isRoutine(v: unknown): v is RoutineTemplate {
   return !!r && typeof r.id === 'string' && typeof r.name === 'string' && Array.isArray(r.steps);
 }
 
-function isAppState(v: unknown): v is AppState {
+export function isAppState(v: unknown): v is AppState {
   const s = v as AppState;
   return (
     !!s &&
@@ -132,9 +132,9 @@ export function useAppState() {
           ),
         }));
       },
-      addStep(): string {
+      addStep(durationMins: number): string {
         const id = createId();
-        updateActive((s) => ({ ...s, steps: [...s.steps, { id, label: '', durationMins: 10 }] }));
+        updateActive((s) => ({ ...s, steps: [...s.steps, { id, label: '', durationMins }] }));
         return id;
       },
       deleteStep(stepId: string) {
@@ -167,6 +167,12 @@ export function useAppState() {
       },
       deleteRoutine(routineId: string) {
         setState((prev) => ({ ...prev, routines: prev.routines.filter((r) => r.id !== routineId) }));
+      },
+      replaceAll(next: AppState) {
+        setState(next);
+      },
+      resetToSample() {
+        setState(createSeedState());
       },
     }),
     [setState, updateActive],

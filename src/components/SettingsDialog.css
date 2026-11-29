@@ -1,0 +1,210 @@
+/* Pinned while the full-screen dialog scrolls underneath it. */
+.settings__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: calc(env(safe-area-inset-top) + var(--space-3)) max(var(--space-5), env(safe-area-inset-right)) var(--space-3)
+    max(var(--space-5), env(safe-area-inset-left));
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-elevated);
+}
+
+.settings {
+  gap: var(--space-5);
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+}
+
+.settings__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.settings__section-title {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.settings__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.settings__fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* <legend> ignores flex layout, so float it to sit in the row like a label. */
+.settings__fieldset > legend {
+  float: left;
+  padding: 0;
+}
+
+.settings__label {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.settings__input,
+.settings__select {
+  min-height: 2.75rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.settings__input {
+  width: 4rem;
+  text-align: center;
+}
+
+.settings__input:focus,
+.settings__select:focus {
+  border-color: var(--accent-color);
+  outline: none;
+}
+
+.settings__suffix-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+}
+
+.settings__chips {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.segmented {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  width: 100%;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+}
+
+.segmented__option {
+  position: relative;
+  display: flex;
+}
+
+.segmented__option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: var(--space-1) var(--space-2);
+  border-radius: calc(var(--radius-md) - 3px);
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  pointer-events: none;
+}
+
+.segmented__hint {
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.segmented__option input:checked + .segmented__text {
+  background: var(--accent-color);
+  color: var(--accent-contrast);
+  box-shadow: var(--shadow-sm);
+}
+
+.segmented__option input:checked + .segmented__text .segmented__hint {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.segmented__option input:focus-visible + .segmented__text {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 1px;
+}
+
+.settings__note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.settings__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.settings__action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+}
+
+.settings__action .icon {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+}
+
+.settings__action--danger,
+.settings__action--danger .icon {
+  color: var(--danger-color);
+}
+
+.settings__status {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.settings__error {
+  margin: 0;
+  color: var(--danger-color);
+  font-size: 0.875rem;
+}

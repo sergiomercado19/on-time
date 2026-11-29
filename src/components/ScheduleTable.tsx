@@ -16,13 +16,14 @@ import {
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
-import type { ActivityStep, ComputedStep } from '../types';
+import type { ActivityStep, ComputedStep, TimeFormat } from '../types';
 import { StepRow } from './StepRow';
 import './ScheduleTable.css';
 
 interface ScheduleTableProps {
   steps: ActivityStep[];
   computed: ComputedStep[];
+  timeFormat: TimeFormat;
   liveIndex: number;
   autoFocusStepId: string | null;
   onReorder: (steps: ActivityStep[]) => void;
@@ -35,6 +36,7 @@ interface ScheduleTableProps {
 export function ScheduleTable({
   steps,
   computed,
+  timeFormat,
   liveIndex,
   autoFocusStepId,
   onReorder,
@@ -92,6 +94,7 @@ export function ScheduleTable({
                 <StepRow
                   key={step.id}
                   step={step}
+                  timeFormat={timeFormat}
                   isLive={index === liveIndex}
                   autoFocus={step.id === autoFocusStepId}
                   onRename={onRename}

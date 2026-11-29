@@ -1,13 +1,14 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { memo, useState } from 'react';
-import type { ComputedStep } from '../types';
-import { formatTime12 } from '../utils/time';
+import type { ComputedStep, TimeFormat } from '../types';
+import { formatTime } from '../utils/time';
 import { Icon } from './icons';
 import './StepRow.css';
 
 interface StepRowProps {
   step: ComputedStep;
+  timeFormat: TimeFormat;
   isLive: boolean;
   autoFocus: boolean;
   onRename: (id: string, label: string) => void;
@@ -20,6 +21,7 @@ const MAX_DURATION = 999;
 
 export const StepRow = memo(function StepRow({
   step,
+  timeFormat,
   isLive,
   autoFocus,
   onRename,
@@ -32,7 +34,7 @@ export const StepRow = memo(function StepRow({
   });
   // Non-null only while the field is temporarily empty, so chip adjustments always show through.
   const [draft, setDraft] = useState<string | null>(null);
-  const time = formatTime12(step.startMins);
+  const time = formatTime(step.startMins, timeFormat);
   const name = step.label || 'Untitled step';
 
   const className = ['row', isLive && 'row--live', isDragging && 'row--dragging'].filter(Boolean).join(' ');

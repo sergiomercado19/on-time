@@ -5,23 +5,27 @@ import { ConfirmDialog } from './components/ConfirmDialog';
 import { InsertRoutineDialog } from './components/InsertRoutineDialog';
 import { QuickAdjustChips } from './components/QuickAdjustChips';
 import { SaveRoutineDialog } from './components/SaveRoutineDialog';
+import { SettingsDialog } from './components/SettingsDialog';
 import { ScheduleTable } from './components/ScheduleTable';
 import { ScheduleTabs } from './components/ScheduleTabs';
 import { ScheduleToolbar } from './components/ScheduleToolbar';
 import { SummaryBanner } from './components/SummaryBanner';
 import { Toast } from './components/Toast';
+import { Icon } from './components/icons';
 import { useAppState } from './hooks/useAppState';
 import { useKeyboardInset } from './hooks/useKeyboardInset';
 import { useNowMinutes } from './hooks/useNow';
+import { useSettings } from './hooks/useSettings';
 import { useToast } from './hooks/useToast';
 import { downloadIcs } from './utils/ics';
-import { computeStartTimes, findLiveStepIndex, formatTime12, parseHHmm, totalDuration } from './utils/time';
+import { computeStartTimes, findLiveStepIndex, totalDuration } from './utils/time';
 import './App.css';
 
-type DialogName = 'insert-routine' | 'save-routine' | 'delete-schedule' | null;
+type DialogName = 'insert-routine' | 'save-routine' | 'delete-schedule' | 'settings' | null;
 
 export default function App() {
   const { state, active, actions } = useAppState();
+  const { settings, update: updateSettings, replace: replaceSettings } = useSettings();
   const nowMins = useNowMinutes(15_000);
   const keyboardInset = useKeyboardInset();
   const { toast, show: showToast, dismiss: dismissToast } = useToast();
@@ -44,7 +48,6 @@ export default function App() {
   const totalMins = useMemo(() => totalDuration(active.steps), [active.steps]);
   const liveIndex = useMemo(() => findLiveStepIndex(computed, nowMins), [computed, nowMins]);
   const startMins = computed.length > 0 ? computed[0].startMins : null;
-  const anchorTime12 = formatTime12(parseHHmm(active.anchorTime));
 
   useEffect(() => {
     setFocusedDurationId(null);
@@ -56,12 +59,12 @@ export default function App() {
   }, [autoFocusStepId]);
 
   const handleExportIcs = () => {
-    downloadIcs(active);
+    downloadIcs(active, { leadMins: settings.reminderLeadMins, timeFormat: settings.timeFormat });
     showToast('Reminder downloaded — open it to add an alarm');
   };
 
   const handleAddStep = () => {
-    const id = actions.addStep();
+    const id = actions.addStep(settings.defaultDurationMins);
     setAutoFocusStepId(id);
   };
 
@@ -101,6 +104,15 @@ export default function App() {
         <div className="app__brand">
           <img className="app__logo" src="/favicon.svg" alt="" width="28" height="28" />
           <span className="app__title">OnTime</span>
+          <button
+            type="button"
+            className="app__settings"
+            onClick={() => setDialog('settings')}
+            aria-label="Settings"
+            title="Settings"
+          >
+            <Icon name="settings" />
+          </button>
         </div>
         <ScheduleTabs
           schedules={state.schedules}
@@ -128,12 +140,14 @@ export default function App() {
           startMins={startMins}
           totalMins={totalMins}
           anchorLabel={active.anchorLabel}
-          anchorTime12={anchorTime12}
+          anchorTime={active.anchorTime}
+          timeFormat={settings.timeFormat}
           onExportIcs={handleExportIcs}
         />
         <ScheduleTable
           steps={active.steps}
           computed={computed}
+          timeFormat={settings.timeFormat}
           liveIndex={liveIndex}
           autoFocusStepId={autoFocusStepId}
           onReorder={actions.reorderSteps}
@@ -156,6 +170,7 @@ export default function App() {
 
       {focusedStillExists && (
         <QuickAdjustChips
+          values={settings.quickAdjustMins}
           bottomOffset={chipsBottom}
           onAdjust={(delta) => actions.adjustStepDuration(focusedDurationId!, delta)}
         />
@@ -189,6 +204,20 @@ export default function App() {
         confirmLabel="Delete"
         onConfirm={() => actions.deleteSchedule(active.id)}
         onClose={() => setDialog(null)}
+      />
+
+      <SettingsDialog
+        open={dialog === 'settings'}
+        settings={settings}
+        state={state}
+        onClose={() => setDialog(null)}
+        onChange={updateSettings}
+        onImport={(nextState, nextSettings) => {
+          actions.replaceAll(nextState);
+          replaceSettings(nextSettings);
+        }}
+        onReset={actions.resetToSample}
+        onNotify={showToast}
       />
 
       <Toast toast={toast} onDismiss={dismissToast} />
