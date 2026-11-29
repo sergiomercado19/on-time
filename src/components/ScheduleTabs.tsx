@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { ScheduleVersion } from '../types';
+import { PlusIcon } from './icons';
 import './ScheduleTabs.css';
 
 interface ScheduleTabsProps {
@@ -54,7 +55,7 @@ export function ScheduleTabs({ schedules, activeId, onSelect, onCreate }: Schedu
         })}
       </div>
       <button type="button" className="tabs__new" onClick={onCreate} aria-label="New schedule">
-        <span aria-hidden="true">+</span>
+        <PlusIcon />
       </button>
     </nav>
   );

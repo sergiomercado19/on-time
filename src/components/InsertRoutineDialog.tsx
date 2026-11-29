@@ -1,5 +1,6 @@
 import type { RoutineTemplate } from '../types';
 import { formatDuration, totalDuration } from '../utils/time';
+import { CloseIcon } from './icons';
 import { Modal } from './Modal';
 import './RoutineDialogs.css';
 
@@ -50,7 +51,7 @@ export function InsertRoutineDialog({ open, routines, onClose, onInsert, onDelet
                   aria-label={`Delete routine ${routine.name}`}
                   onClick={() => onDelete(routine.id)}
                 >
-                  <span aria-hidden="true">×</span>
+                  <CloseIcon />
                 </button>
               </li>
             ))}
