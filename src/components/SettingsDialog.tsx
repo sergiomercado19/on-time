@@ -71,9 +71,12 @@ function SettingsBody({ settings, state, onClose, onChange, onImport, onReset, o
   return (
     <>
       <header className="settings__head">
-        <h1 id="settings-title" className="modal__title">
-          Settings
-        </h1>
+        <div className="settings__title">
+          <Icon name="settings" className="settings__title-icon" />
+          <h1 id="settings-title" className="modal__title">
+            Settings
+          </h1>
+        </div>
         <button type="button" className="btn btn--primary" onClick={onClose} data-autofocus>
           Done
         </button>
