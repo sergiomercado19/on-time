@@ -19,7 +19,7 @@
   top: 0;
   z-index: 2;
   flex: none;
-  padding-top: env(safe-area-inset-top);
+  padding-top: calc(env(safe-area-inset-top) + var(--top-edge-extra));
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-primary);
 }

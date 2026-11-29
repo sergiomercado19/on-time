@@ -17,6 +17,10 @@
         if (s.theme === 'light' || s.theme === 'dark') document.querySelector('meta[name="color-scheme"]').content = s.theme;
         if (s.palette === 'noir' || s.palette === 'rose') document.documentElement.dataset.palette = s.palette;
       } catch (e) {}
+      // iOS (iPadOS reports as a Mac with touch): its Liquid Glass status bar blurs ~20px below the safe area.
+      if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+        document.documentElement.dataset.platform = 'ios';
+      }
     </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />

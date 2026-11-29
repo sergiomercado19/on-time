@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: calc(env(safe-area-inset-top) + var(--space-3)) max(var(--space-5), env(safe-area-inset-right)) var(--space-3)
+  padding: calc(env(safe-area-inset-top) + var(--top-edge-extra) + var(--space-3)) max(var(--space-5), env(safe-area-inset-right)) var(--space-3)
     max(var(--space-5), env(safe-area-inset-left));
   border-bottom: 1px solid var(--border-subtle);
   background: var(--surface-elevated);
