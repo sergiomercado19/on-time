@@ -23,7 +23,12 @@ function measure(field: HTMLElement, chips: HTMLElement): Placement {
   const viewWidth = vv?.width ?? window.innerWidth;
 
   // Hide while the field is scrolled out of its list, so the chips don't float over other UI.
-  const scroller = field.closest('.app__main')?.getBoundingClientRect();
+  // Whichever container is scrolling the rows (the panel itself on short screens).
+  const scroller = (
+    getComputedStyle(field.closest('.table__scroll') ?? field).overflowY === 'visible'
+      ? field.closest('.app__main')
+      : field.closest('.table__scroll')
+  )?.getBoundingClientRect();
   const hidden = !!scroller && (f.bottom < scroller.top || f.top > scroller.bottom);
 
   let side: Placement['side'] = 'above';

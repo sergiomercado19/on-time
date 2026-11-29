@@ -78,35 +78,38 @@ export function ScheduleTable({
         <span />
       </div>
 
-      {steps.length === 0 ? (
-        <p className="table__empty">No steps yet. Add a step to work back from your target.</p>
-      ) : (
-        <DndContext
-          sensors={sensors}
-          collisionDetection={closestCenter}
-          modifiers={[restrictToVerticalAxis, restrictToParentElement]}
-          onDragEnd={onDragEnd}
-          accessibility={{ announcements }}
-        >
-          <SortableContext items={steps.map((s) => s.id)} strategy={verticalListSortingStrategy}>
-            <ol className="table__list">
-              {computed.map((step, index) => (
-                <StepRow
-                  key={step.id}
-                  step={step}
-                  timeFormat={timeFormat}
-                  isLive={index === liveIndex}
-                  autoFocus={step.id === autoFocusStepId}
-                  onRename={onRename}
-                  onDurationChange={onDurationChange}
-                  onDelete={onDelete}
-                  onDurationFocus={onDurationFocus}
-                />
-              ))}
-            </ol>
-          </SortableContext>
-        </DndContext>
-      )}
+      {/* Only the rows scroll; the summary above and these headings stay put. */}
+      <div className="table__scroll">
+        {steps.length === 0 ? (
+          <p className="table__empty">No steps yet. Add a step to work back from your target.</p>
+        ) : (
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            modifiers={[restrictToVerticalAxis, restrictToParentElement]}
+            onDragEnd={onDragEnd}
+            accessibility={{ announcements }}
+          >
+            <SortableContext items={steps.map((s) => s.id)} strategy={verticalListSortingStrategy}>
+              <ol className="table__list">
+                {computed.map((step, index) => (
+                  <StepRow
+                    key={step.id}
+                    step={step}
+                    timeFormat={timeFormat}
+                    isLive={index === liveIndex}
+                    autoFocus={step.id === autoFocusStepId}
+                    onRename={onRename}
+                    onDurationChange={onDurationChange}
+                    onDelete={onDelete}
+                    onDurationFocus={onDurationFocus}
+                  />
+                ))}
+              </ol>
+            </SortableContext>
+          </DndContext>
+        )}
+      </div>
     </div>
   );
 }

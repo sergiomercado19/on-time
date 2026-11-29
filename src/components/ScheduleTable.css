@@ -1,9 +1,14 @@
 .table {
   --cols: 5.75rem minmax(0, 1fr) 3.25rem 2.25rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
   padding: 0 var(--space-3);
 }
 
 .table__head {
+  flex: none;
   display: grid;
   grid-template-columns: var(--cols);
   gap: var(--space-1);
@@ -21,6 +26,17 @@
 
 .table__head-mins {
   text-align: center;
+}
+
+/* Spans the table's side padding so row borders and the live-row ring aren't clipped by the scroll edge. */
+.table__scroll {
+  flex: 1;
+  min-height: 0;
+  margin: 0 calc(-1 * var(--space-3));
+  padding: 3px var(--space-3) var(--space-6);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .table__list {
