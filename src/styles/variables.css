@@ -1,0 +1,71 @@
+:root {
+  color-scheme: light dark;
+
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --surface-card: #ffffff;
+  --surface-elevated: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent-color: #0369a1;
+  --accent-soft: #e0f2fe;
+  --accent-contrast: #ffffff;
+  --accent-on-dark: #7dd3fc;
+  --success-color: #15803d;
+  --danger-color: #b91c1c;
+  --danger-soft: #fee2e2;
+  --banner-bg: #0f172a;
+  --banner-text: #f8fafc;
+  --banner-border: rgb(255 255 255 / 0.18);
+  --banner-btn-bg: rgb(255 255 255 / 0.08);
+  --toast-bg: #0f172a;
+  --toast-text: #f8fafc;
+  --backdrop: rgb(15 23 42 / 0.45);
+
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.08);
+  --shadow-lg: 0 10px 30px rgb(15 23 42 / 0.18);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #0b1120;
+    --bg-secondary: #111827;
+    --surface-card: #131c2e;
+    --surface-elevated: #1a2438;
+    --text-primary: #f1f5f9;
+    --text-secondary: #a5b4c8;
+    --text-tertiary: #7c8ba1;
+    --border-subtle: #233047;
+    --border-strong: #33425c;
+    --accent-color: #38bdf8;
+    --accent-soft: rgb(56 189 248 / 0.14);
+    --accent-contrast: #062033;
+    --accent-on-dark: #0369a1;
+    --success-color: #16a34a;
+    --danger-color: #f87171;
+    --danger-soft: rgb(248 113 113 / 0.14);
+    --banner-bg: #0c4a6e;
+    --banner-text: #f0f9ff;
+    --toast-bg: #f1f5f9;
+    --toast-text: #0f172a;
+    --backdrop: rgb(0 0 0 / 0.6);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
+  }
+}
