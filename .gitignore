@@ -5,3 +5,6 @@ dev-dist
 .DS_Store
 .agents
 *.tsbuildinfo
+
+*storybook.log
+storybook-static

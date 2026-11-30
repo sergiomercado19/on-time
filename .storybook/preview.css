@@ -1,0 +1,9 @@
+/* The app locks body scrolling (global.css) because it fills the screen; Storybook's docs pages need to scroll. */
+html,
+body {
+  height: auto;
+}
+
+body {
+  overflow: auto;
+}
