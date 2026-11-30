@@ -1,9 +1,10 @@
 import { useId, useRef, useState, type CSSProperties, type ChangeEvent, type ReactNode } from 'react';
 import type { AppSettings, AppState, Palette, ThemePreference, TimeFormat } from '../types';
 import { USES_SAMPLE_DATA } from '../data/initialState';
-import { MAX_STEP_MINS, PALETTES, REMINDER_LEAD_OPTIONS } from '../data/settings';
+import { MAX_STEP_MINS, PALETTES, REMINDER_LEAD_OPTIONS, SLEEP_OPTIONS } from '../data/settings';
 import { useSystemScheme } from '../hooks/useSystemScheme';
 import { exportBackup, parseBackup } from '../utils/backup';
+import { formatDuration } from '../utils/time';
 import { ConfirmDialog } from './ConfirmDialog';
 import { Icon } from './icons';
 import { Modal } from './Modal';
@@ -200,6 +201,27 @@ function SettingsBody({ settings, state, onClose, onChange, onImport, onReset, o
               <Icon name="keyboard_arrow_down" className="settings__select-chevron" />
             </span>
           </label>
+        </Section>
+
+        <Section title="Sleep">
+          <label className="settings__row">
+            <span className="settings__label">Recommended sleep</span>
+            <span className="settings__select-wrap">
+              <select
+                className="settings__select"
+                value={settings.sleepMins}
+                onChange={(e) => onChange({ sleepMins: Number(e.target.value) })}
+              >
+                {SLEEP_OPTIONS.map((n) => (
+                  <option key={n} value={n}>
+                    {formatDuration(n)}
+                  </option>
+                ))}
+              </select>
+              <Icon name="keyboard_arrow_down" className="settings__select-chevron" />
+            </span>
+          </label>
+          <p className="settings__note">Morning targets (before 12 PM) show when to go to sleep.</p>
         </Section>
 
         <Section title="Data">

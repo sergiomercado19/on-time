@@ -6,6 +6,7 @@ import './SummaryBanner.css';
 
 interface SummaryBannerProps {
   startMins: number | null;
+  bedtimeMins: number | null;
   totalMins: number;
   anchorLabel: string;
   anchorTime: string;
@@ -15,6 +16,7 @@ interface SummaryBannerProps {
 
 export function SummaryBanner({
   startMins,
+  bedtimeMins,
   totalMins,
   anchorLabel,
   anchorTime,
@@ -26,6 +28,12 @@ export function SummaryBanner({
   return (
     <section className="summary" aria-label="Schedule summary" data-tour="summary">
       <div className="summary__main">
+        {bedtimeMins !== null && (
+          <p className="summary__meta summary__bedtime">
+            <Icon name="bedtime" />
+            <span>Sleep by {formatTime(bedtimeMins, timeFormat)}</span>
+          </p>
+        )}
         <p className="summary__start">
           Start at <strong className="summary__time">{startText}</strong>
         </p>

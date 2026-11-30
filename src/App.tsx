@@ -19,7 +19,7 @@ import { useNowMinutes } from './hooks/useNow';
 import { useSettings } from './hooks/useSettings';
 import { useToast } from './hooks/useToast';
 import { downloadIcs } from './utils/ics';
-import { computeStartTimes, findLiveStepIndex, totalDuration } from './utils/time';
+import { bedtimeMins, computeStartTimes, findLiveStepIndex, totalDuration } from './utils/time';
 import './App.css';
 
 type DialogName = 'delete-schedule' | 'settings' | null;
@@ -138,6 +138,7 @@ export default function App() {
         />
         <SummaryBanner
           startMins={startMins}
+          bedtimeMins={bedtimeMins(active.anchorTime, startMins, settings.sleepMins)}
           totalMins={totalMins}
           anchorLabel={active.anchorLabel}
           anchorTime={active.anchorTime}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeStartTimes, findLiveStepIndex, formatDuration, formatTime, formatTime12, parseHHmm } from './time';
+import { bedtimeMins, computeStartTimes, findLiveStepIndex, formatDuration, formatTime, formatTime12, parseHHmm } from './time';
 import { buildIcs, nextStartDate } from './ics';
 
 const step = (id: string, durationMins: number) => ({ id, label: id, durationMins });
@@ -13,6 +13,23 @@ describe('computeStartTimes', () => {
   it('rolls back across midnight', () => {
     const result = computeStartTimes('01:00', [step('wake', 30), step('drive', 60)]);
     expect(result.map((s) => formatTime12(s.startMins))).toEqual(['11:30 PM', '12:00 AM']);
+  });
+});
+
+describe('bedtimeMins', () => {
+  it('subtracts sleep from the start time, across midnight', () => {
+    expect(formatTime12(bedtimeMins('09:00', parseHHmm('08:00'), 480)!)).toBe('12:00 AM');
+    expect(formatTime12(bedtimeMins('07:00', parseHHmm('06:30'), 450)!)).toBe('11:00 PM');
+  });
+
+  it('falls back to the target when there are no steps', () => {
+    expect(formatTime12(bedtimeMins('00:00', null, 480)!)).toBe('4:00 PM');
+  });
+
+  it('only applies to targets before noon', () => {
+    expect(bedtimeMins('11:59', parseHHmm('11:00'), 480)).not.toBeNull();
+    expect(bedtimeMins('12:00', parseHHmm('11:00'), 480)).toBeNull();
+    expect(bedtimeMins('18:00', parseHHmm('17:00'), 480)).toBeNull();
   });
 });
 

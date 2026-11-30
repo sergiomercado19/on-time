@@ -50,9 +50,10 @@ BASE_PATH=/on-time/ npm run build && npx vite preview --base /on-time/
 - **Drag-and-drop** reordering via `@dnd-kit` (pointer, touch, and keyboard sensors).
 - **Schedule versions** — tab bar with create, inline rename, 1-tap duplicate, and delete.
 - **Summary banner** — start time, total duration, and a **Remind me** button that exports an `.ics` calendar reminder.
+  For morning targets (midnight to before noon) it also shows when to go to sleep: start time minus the recommended sleep.
 - **Live Now** — checks the clock every 15 s and highlights the step in progress.
 - **Settings** (gear, top right) — colour palette (Noir / Rosé / Azure), theme (System / Light / Dark), 12- or 24-hour time, default step duration,
-  quick-adjust chip amounts, reminder alert lead time, and backup export / import / reset.
+  quick-adjust chip amounts, reminder alert lead time, recommended sleep (6–10 h, default 8 h), and backup export / import / reset.
 - **Offline-first PWA** — `vite-plugin-pwa` manifest (`display: standalone`) and Workbox precaching.
 - All state persists to `localStorage` (`ontime:state:v1`); see [Starting data](#starting-data) for the first launch.
   Once installed, the app requests [persistent storage](https://developer.mozilla.org/docs/Web/API/StorageManager/persist)

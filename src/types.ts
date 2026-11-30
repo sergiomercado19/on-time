@@ -32,4 +32,5 @@ export interface AppSettings {
   defaultDurationMins: number;
   quickAdjustMins: [number, number, number];
   reminderLeadMins: number; // 0 = alert at start time
+  sleepMins: number; // recommended sleep, used for the bedtime shown on morning targets
 }

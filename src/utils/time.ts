@@ -70,6 +70,16 @@ export function findLiveStepIndex(computed: ComputedStep[], nowMins: number): nu
   });
 }
 
+/**
+ * When to go to sleep to get `sleepMins` before the schedule starts, for targets from midnight up to (not
+ * including) noon. Returns null for afternoon and evening targets, where a bedtime doesn't apply.
+ */
+export function bedtimeMins(anchorTime: string, startMins: number | null, sleepMins: number): number | null {
+  const anchor = parseHHmm(anchorTime);
+  if (anchor >= 12 * 60) return null;
+  return wrapMinutes((startMins ?? anchor) - sleepMins);
+}
+
 export function currentMinutes(date = new Date()): number {
   return date.getHours() * 60 + date.getMinutes();
 }

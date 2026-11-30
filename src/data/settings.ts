@@ -28,11 +28,14 @@ export const DEFAULT_SETTINGS: AppSettings = {
   defaultDurationMins: 10,
   quickAdjustMins: [-5, 5, 10],
   reminderLeadMins: 0,
+  sleepMins: 8 * 60,
 };
 
 export const MAX_STEP_MINS = 999;
 export const MAX_ADJUST_MINS = 120;
 export const REMINDER_LEAD_OPTIONS = [0, 5, 10, 15, 30, 60];
+/** 6h to 10h in 30-minute steps. */
+export const SLEEP_OPTIONS = Array.from({ length: 9 }, (_, i) => 360 + i * 30);
 
 function clampInt(value: unknown, min: number, max: number, fallback: number): number {
   if (typeof value !== 'number' || !Number.isFinite(value)) return fallback;
@@ -55,5 +58,6 @@ export function normalizeSettings(value: unknown): AppSettings {
     reminderLeadMins: REMINDER_LEAD_OPTIONS.includes(v.reminderLeadMins as number)
       ? (v.reminderLeadMins as number)
       : DEFAULT_SETTINGS.reminderLeadMins,
+    sleepMins: SLEEP_OPTIONS.includes(v.sleepMins as number) ? (v.sleepMins as number) : DEFAULT_SETTINGS.sleepMins,
   };
 }

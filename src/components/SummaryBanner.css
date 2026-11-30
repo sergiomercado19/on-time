@@ -66,3 +66,14 @@
 .summary__btn:active {
   transform: scale(0.96);
 }
+
+.summary__bedtime {
+  display: flex;
+  margin: 0;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.summary__bedtime .icon {
+  font-size: 1rem;
+}
