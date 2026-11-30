@@ -5,6 +5,11 @@ function isStandalone(): boolean {
   );
 }
 
+/** Set in index.html before first paint. */
+function isIOS(): boolean {
+  return document.documentElement.dataset.platform === 'ios';
+}
+
 /**
  * The height the app shell should fill, in CSS px.
  *
@@ -12,10 +17,13 @@ function isStandalone(): boolean {
  * report a shorter viewport — especially at launch or after returning from the background — leaving a blank
  * band under the footer. There the screen size is the true height. iOS doesn't swap screen.width/height on
  * rotation, so pick the dimension that matches the current orientation.
+ *
+ * iOS only: on Android the screen size includes the status and navigation bars, which an installed app
+ * doesn't draw under, so using it would push the footer off the bottom of the screen.
  */
 function measureAppHeight(): number {
   const viewport = window.innerHeight;
-  if (!isStandalone()) return viewport;
+  if (!isIOS() || !isStandalone()) return viewport;
   const landscape = window.innerWidth > window.innerHeight;
   const screenHeight = landscape
     ? Math.min(window.screen.width, window.screen.height)
