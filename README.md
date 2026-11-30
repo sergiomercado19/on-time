@@ -11,6 +11,8 @@ npm run dev      # http://localhost:5173 (service worker enabled in dev)
 npm run build    # type-check + production build with Workbox precache
 npm run preview  # serve the production build
 npm test         # unit tests for the reverse-time math
+npm run storybook        # component explorer at http://localhost:6006 (see Storybook below)
+npm run build-storybook  # static Storybook in storybook-static/
 ```
 
 ### Starting data
@@ -25,6 +27,37 @@ Saved data is per origin (scheme + host + port), so `npm run preview` on its own
 
 To test on a phone on the same network, run `npm run dev -- --host`. `crypto.randomUUID`
 needs a secure context, so the app includes a fallback for plain-http LAN testing.
+
+## Storybook
+
+[Storybook](https://storybook.js.org/) shows every UI component on its own, with interactive examples and docs.
+Run `npm run storybook` and open http://localhost:6006.
+
+- Each component has a **Docs** page explaining what it does and how it behaves, followed by its stories and a
+  props table. Use the **Controls** panel to change props live, and **Actions** to see the callbacks a story fires.
+- The **Theme** (System / Light / Dark) and **Palette** (Azure / Rosé / Noir) buttons in the toolbar restyle the
+  stories the same way the in-app Appearance settings do.
+- Stories live next to their component in `src/components/<Name>/stories/<Name>.stories.tsx`. Storybook uses the
+  app's Vite config without the PWA plugin, so it never registers a service worker.
+
+| Component | What it shows | Stories |
+| --- | --- | --- |
+| [AnchorRow](src/components/AnchorRow/stories/AnchorRow.stories.tsx) | Target time and goal fields; the time follows the 12/24-hour setting | Twelve Hour, Twenty Four Hour, Empty Goal |
+| [BottomBar](src/components/BottomBar/stories/BottomBar.stories.tsx) | The **Add Step** button | Default |
+| [ConfirmDialog](src/components/ConfirmDialog/stories/ConfirmDialog.stories.tsx) | Confirmation before destructive actions | Delete Schedule, Replace Data |
+| [Icon](src/components/icons/stories/icons.stories.tsx) | The embedded Material Symbols icons | Default, Gallery |
+| [Logo](src/components/Logo/stories/Logo.stories.tsx) | The OnTime mark, following the palette and theme | Default, Large, Sizes |
+| [Modal](src/components/Modal/stories/Modal.stories.tsx) | The native `<dialog>` every dialog is built on | Center, Fullscreen |
+| [QuickAdjustChips](src/components/QuickAdjustChips/stories/QuickAdjustChips.stories.tsx) | One-tap duration chips floating above a minutes field | Default, Custom Amounts |
+| [ScheduleTable](src/components/ScheduleTable/stories/ScheduleTable.stories.tsx) | The activity list with reverse-time maths and drag-to-reorder | Default, With Live Step, Twenty Four Hour, Empty |
+| [ScheduleTabs](src/components/ScheduleTabs/stories/ScheduleTabs.stories.tsx) | Switching between schedule versions | Default, Single Schedule, Untitled Schedule |
+| [ScheduleToolbar](src/components/ScheduleToolbar/stories/ScheduleToolbar.stories.tsx) | Rename, duplicate and delete the current schedule | Default, Only Schedule, Untitled |
+| [SettingsDialog](src/components/SettingsDialog/stories/SettingsDialog.stories.tsx) | All settings, from appearance to backups | Default, Customised |
+| [StepRow](src/components/StepRow/stories/StepRow.stories.tsx) | One activity row, including swipe-to-delete on touch devices | Default, Live, Swipe To Delete, Twenty Four Hour, Unnamed |
+| [SummaryBanner](src/components/SummaryBanner/stories/SummaryBanner.stories.tsx) | Start time, total, bedtime and **Remind me** | Morning Target, Evening Target, Twenty Four Hour, No Steps |
+| [Toast](src/components/Toast/stories/Toast.stories.tsx) | Brief confirmations, optionally with Undo | Message, With Action, Interactive |
+| [Tooltip](src/components/Tooltip/stories/Tooltip.stories.tsx) | Accessible hover and focus tooltips | Default, Descriptive, Disabled Trigger |
+| [Tutorial](src/components/Tutorial/stories/Tutorial.stories.tsx) | The first-run tour, over the full app or on its own | Over The App, Standalone |
 
 ## Deploying to GitHub Pages
 
@@ -72,9 +105,10 @@ src/
   hooks/useAppState.ts     State + actions, persisted via useLocalStorage
   hooks/useNow.ts          15-second clock tick
   hooks/useKeyboardInset.ts  Positions quick-adjust chips above the iOS keyboard
-  components/<Name>/       One folder per UI component: <Name>.tsx and its <Name>.css
+  components/<Name>/       One folder per UI component: <Name>.tsx, its <Name>.css, and stories/ for Storybook
   styles/variables.css     Design tokens + dark mode (prefers-color-scheme)
   styles/global.css        Reset, iOS input sizing, overscroll handling
+.storybook/               Storybook config, theme/palette toolbar and docs-page overrides
 ```
 
 Regenerate PNG icons from `public/favicon.svg` with `npm run generate-pwa-assets`. The mark is a clock face forming the **O** of OnTime, with hands at 10 and 2 that double as a check mark.
