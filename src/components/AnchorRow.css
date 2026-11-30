@@ -60,3 +60,39 @@
   border-color: var(--accent-color);
   outline: none;
 }
+
+.anchor__time-field {
+  position: relative;
+  display: block;
+}
+
+.anchor__time-display {
+  position: absolute;
+  inset: 1px;
+  display: grid;
+  place-items: center;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* Desktop Chrome draws a clock button at the end of the field; centre the time in the space beside it. */
+@media (hover: hover) {
+  .anchor__time-display {
+    padding-inline-end: 1.75rem;
+  }
+}
+
+.anchor__time-field:focus-within .anchor__time-display {
+  visibility: hidden;
+}
+
+.anchor__time-field:not(:focus-within) input {
+  color: transparent;
+}
+
+.anchor__time-field:not(:focus-within) input::-webkit-datetime-edit,
+.anchor__time-field:not(:focus-within) input::-webkit-date-and-time-value {
+  opacity: 0;
+}

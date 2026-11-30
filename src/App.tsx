@@ -160,7 +160,12 @@ export default function App() {
       </main>
 
       <footer className="app__footer" ref={footerRef}>
-        <AnchorRow label={active.anchorLabel} time={active.anchorTime} onChange={actions.setAnchor} />
+        <AnchorRow
+          label={active.anchorLabel}
+          time={active.anchorTime}
+          timeFormat={settings.timeFormat}
+          onChange={actions.setAnchor}
+        />
         <BottomBar onAddStep={handleAddStep} />
       </footer>
 
