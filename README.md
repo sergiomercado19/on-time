@@ -48,6 +48,8 @@ BASE_PATH=/on-time/ npm run build && npx vite preview --base /on-time/
 - **3-column table** — 12-hour start time with drag handle, inline-editable activity name, and a numeric
   duration field (`inputMode="numeric"`, no spinners) with floating `−5m / +5m / +10m` chips while focused.
 - **Drag-and-drop** reordering via `@dnd-kit` (pointer, touch, and keyboard sensors).
+- **Swipe to delete** — on touch devices rows have no ✕ button (it sat next to the minutes field and caused mis-taps);
+  swipe a row left to reveal **Delete**, and tap anywhere else to close it.
 - **Schedule versions** — tab bar with create, inline rename, 1-tap duplicate, and delete.
 - **Summary banner** — start time, total duration, and a **Remind me** button that exports an `.ics` calendar reminder.
   For morning targets (midnight to before noon) it also shows when to go to sleep: start time minus the recommended sleep.

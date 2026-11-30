@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { TOUCH_QUERY } from '../hooks/useMediaQuery';
 import { getCookie, setCookie } from '../utils/cookies';
 import './Tutorial.css';
 
@@ -25,7 +26,9 @@ const STEPS: TourStep[] = [
   {
     target: '[data-tour="steps"]',
     title: 'List your activities',
-    text: 'Each row is one activity. Start times are calculated automatically, counting back from your target. Tap a name to rename it.',
+    text: `Each row is one activity. Start times are calculated automatically, counting back from your target. Tap a name to rename it${
+      window.matchMedia(TOUCH_QUERY).matches ? ', or swipe a row left to delete it' : ''
+    }.`,
   },
   {
     target: '[data-tour="steps"] .row__duration',

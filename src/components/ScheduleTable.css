@@ -7,6 +7,17 @@
   padding: 0 var(--space-3);
 }
 
+/* Touch devices delete by swiping a row (see StepRow), so there's no delete column. */
+@media (hover: none) and (pointer: coarse) {
+  .table {
+    --cols: 5.75rem minmax(0, 1fr) 3.25rem;
+  }
+
+  .table__head > :last-child {
+    display: none;
+  }
+}
+
 .table__head {
   flex: none;
   display: grid;

@@ -16,6 +16,7 @@ import {
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
+import { TOUCH_QUERY, useMediaQuery } from '../hooks/useMediaQuery';
 import type { ActivityStep, ComputedStep, TimeFormat } from '../types';
 import { StepRow } from './StepRow';
 import './ScheduleTable.css';
@@ -45,6 +46,7 @@ export function ScheduleTable({
   onDelete,
   onDurationFocus,
 }: ScheduleTableProps) {
+  const isTouch = useMediaQuery(TOUCH_QUERY);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 120, tolerance: 6 } }),
@@ -103,6 +105,7 @@ export function ScheduleTable({
                     onDurationChange={onDurationChange}
                     onDelete={onDelete}
                     onDurationFocus={onDurationFocus}
+                    swipeToDelete={isTouch}
                   />
                 ))}
               </ol>
