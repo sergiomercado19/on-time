@@ -1,5 +1,5 @@
-import type { TimeFormat } from '../types';
-import { formatTime, parseHHmm } from '../utils/time';
+import type { TimeFormat } from '../../types';
+import { formatTime, parseHHmm } from '../../utils/time';
 import './AnchorRow.css';
 
 interface AnchorRowProps {

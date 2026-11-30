@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ToastMessage } from '../components/Toast';
+import type { ToastMessage } from '../components/Toast/Toast';
 
 export function useToast(durationMs = 2200) {
   const [toast, setToast] = useState<ToastMessage | null>(null);

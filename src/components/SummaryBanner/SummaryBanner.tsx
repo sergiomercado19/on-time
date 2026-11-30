@@ -1,7 +1,7 @@
-import type { TimeFormat } from '../types';
-import { formatDuration, formatTime, parseHHmm } from '../utils/time';
-import { Icon } from './icons';
-import { Tooltip } from './Tooltip';
+import type { TimeFormat } from '../../types';
+import { formatDuration, formatTime, parseHHmm } from '../../utils/time';
+import { Icon } from '../icons/icons';
+import { Tooltip } from '../Tooltip/Tooltip';
 import './SummaryBanner.css';
 
 interface SummaryBannerProps {

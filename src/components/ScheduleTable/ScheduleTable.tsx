@@ -16,9 +16,9 @@ import {
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
-import { TOUCH_QUERY, useMediaQuery } from '../hooks/useMediaQuery';
-import type { ActivityStep, ComputedStep, TimeFormat } from '../types';
-import { StepRow } from './StepRow';
+import { TOUCH_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
+import type { ActivityStep, ComputedStep, TimeFormat } from '../../types';
+import { StepRow } from '../StepRow/StepRow';
 import './ScheduleTable.css';
 
 interface ScheduleTableProps {

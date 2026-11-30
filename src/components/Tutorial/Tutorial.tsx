@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { TOUCH_QUERY } from '../hooks/useMediaQuery';
-import { getCookie, setCookie } from '../utils/cookies';
+import { TOUCH_QUERY } from '../../hooks/useMediaQuery';
+import { getCookie, setCookie } from '../../utils/cookies';
 import './Tutorial.css';
 
 const COOKIE = 'ontime_tutorial_seen';

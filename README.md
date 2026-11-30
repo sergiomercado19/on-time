@@ -72,7 +72,7 @@ src/
   hooks/useAppState.ts     State + actions, persisted via useLocalStorage
   hooks/useNow.ts          15-second clock tick
   hooks/useKeyboardInset.ts  Positions quick-adjust chips above the iOS keyboard
-  components/              UI components, each with its own .css file
+  components/<Name>/       One folder per UI component: <Name>.tsx and its <Name>.css
   styles/variables.css     Design tokens + dark mode (prefers-color-scheme)
   styles/global.css        Reset, iOS input sizing, overscroll handling
 ```

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import type { ScheduleVersion } from '../types';
-import { Icon } from './icons';
-import { Tooltip } from './Tooltip';
+import type { ScheduleVersion } from '../../types';
+import { Icon } from '../icons/icons';
+import { Tooltip } from '../Tooltip/Tooltip';
 import './ScheduleTabs.css';
 
 interface ScheduleTabsProps {

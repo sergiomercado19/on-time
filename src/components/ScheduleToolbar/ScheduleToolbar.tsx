@@ -1,5 +1,5 @@
-import { Icon } from './icons';
-import { Tooltip } from './Tooltip';
+import { Icon } from '../icons/icons';
+import { Tooltip } from '../Tooltip/Tooltip';
 import './ScheduleToolbar.css';
 
 interface ScheduleToolbarProps {

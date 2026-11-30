@@ -9,9 +9,9 @@ import {
   type PointerEvent as ReactPointerEvent,
   type TouchEvent as ReactTouchEvent,
 } from 'react';
-import type { ComputedStep, TimeFormat } from '../types';
-import { formatTime } from '../utils/time';
-import { Icon } from './icons';
+import type { ComputedStep, TimeFormat } from '../../types';
+import { formatTime } from '../../utils/time';
+import { Icon } from '../icons/icons';
 import './StepRow.css';
 
 interface StepRowProps {

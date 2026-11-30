@@ -1,13 +1,13 @@
 import { useId, useRef, useState, type CSSProperties, type ChangeEvent, type ReactNode } from 'react';
-import type { AppSettings, AppState, Palette, ThemePreference, TimeFormat } from '../types';
-import { USES_SAMPLE_DATA } from '../data/initialState';
-import { MAX_STEP_MINS, PALETTES, REMINDER_LEAD_OPTIONS, SLEEP_OPTIONS } from '../data/settings';
-import { useSystemScheme } from '../hooks/useSystemScheme';
-import { exportBackup, parseBackup } from '../utils/backup';
-import { formatDuration } from '../utils/time';
-import { ConfirmDialog } from './ConfirmDialog';
-import { Icon } from './icons';
-import { Modal } from './Modal';
+import type { AppSettings, AppState, Palette, ThemePreference, TimeFormat } from '../../types';
+import { USES_SAMPLE_DATA } from '../../data/initialState';
+import { MAX_STEP_MINS, PALETTES, REMINDER_LEAD_OPTIONS, SLEEP_OPTIONS } from '../../data/settings';
+import { useSystemScheme } from '../../hooks/useSystemScheme';
+import { exportBackup, parseBackup } from '../../utils/backup';
+import { formatDuration } from '../../utils/time';
+import { ConfirmDialog } from '../ConfirmDialog/ConfirmDialog';
+import { Icon } from '../icons/icons';
+import { Modal } from '../Modal/Modal';
 import './SettingsDialog.css';
 
 interface SettingsDialogProps {
