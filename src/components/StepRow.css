@@ -36,27 +36,25 @@
   transition: none;
 }
 
-.row--swiping .row__content,
-.row--open .row__content {
-  border-start-end-radius: 0;
-  border-end-end-radius: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .row__content {
     transition: none;
   }
 }
 
-/* Fills the row so a rubber-banded overswipe stays red; the label sits in the part a full swipe uncovers. */
+/* StepRow sizes it to the uncovered strip plus a corner radius, so the red fills behind the content's rounded
+   corners without sitting under its straight edges, where anti-aliasing would let it bleed through. */
 .row__swipe-delete {
   position: absolute;
-  inset: 0;
+  inset-block: 0;
+  inset-inline-end: 0;
+  min-width: 5.5rem;
   display: flex;
   justify-content: flex-end;
   padding: 0;
   border: 0;
-  background: var(--danger-color);
+  /* Dark mode's --danger-color is a light red tuned for text; white needs a deeper red (4.8:1). */
+  background: light-dark(var(--danger-color), #dc2626);
   color: #fff;
   font: inherit;
   font-size: 0.75rem;

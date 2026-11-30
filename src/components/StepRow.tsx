@@ -132,6 +132,7 @@ function useSwipeReveal(enabled: boolean, isDragging: boolean) {
 
   const actionProps = {
     ref: actionRef,
+    style: { width: `calc(${-offset}px + var(--radius-md))` },
     // Keyboard and screen-reader users reach the action by focus rather than by swiping.
     onFocus: () => setOffset(-revealWidth()),
     onBlur: () => setOffset(0),
