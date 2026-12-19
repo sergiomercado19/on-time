@@ -5,6 +5,11 @@
   padding-inline: var(--space-3);
 }
 
+.tabs__heading,
+.tabs__new-label {
+  display: none;
+}
+
 .tabs__scroller {
   display: flex;
   flex: 1;

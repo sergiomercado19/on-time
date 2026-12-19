@@ -73,6 +73,10 @@ export function ScheduleTable({
 
   return (
     <div className="table" role="group" aria-label="Activities, earliest first" data-tour="steps">
+      <div className="table__intro">
+        <h2>Activities</h2>
+        <span>{steps.length} {steps.length === 1 ? 'step' : 'steps'}</span>
+      </div>
       <div className="table__head" aria-hidden="true">
         <span>Start</span>
         <span>Activity</span>

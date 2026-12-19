@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { DESKTOP_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
 import type { ScheduleVersion } from '../../types';
 import { Icon } from '../icons/icons';
 import { Tooltip } from '../Tooltip/Tooltip';
@@ -13,6 +14,7 @@ interface ScheduleTabsProps {
 
 export function ScheduleTabs({ schedules, activeId, onSelect, onCreate }: ScheduleTabsProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const vertical = useMediaQuery(DESKTOP_QUERY) && CSS.supports('grid-template-rows', 'subgrid');
 
   useEffect(() => {
     scrollerRef.current
@@ -23,8 +25,8 @@ export function ScheduleTabs({ schedules, activeId, onSelect, onCreate }: Schedu
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     const index = schedules.findIndex((s) => s.id === activeId);
     let next = -1;
-    if (e.key === 'ArrowRight') next = (index + 1) % schedules.length;
-    else if (e.key === 'ArrowLeft') next = (index - 1 + schedules.length) % schedules.length;
+    if (e.key === (vertical ? 'ArrowDown' : 'ArrowRight')) next = (index + 1) % schedules.length;
+    else if (e.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) next = (index - 1 + schedules.length) % schedules.length;
     else if (e.key === 'Home') next = 0;
     else if (e.key === 'End') next = schedules.length - 1;
     if (next === -1) return;
@@ -35,12 +37,21 @@ export function ScheduleTabs({ schedules, activeId, onSelect, onCreate }: Schedu
 
   return (
     <nav className="tabs" aria-label="Schedules" data-tour="tabs">
-      <Tooltip text="New schedule">
+      <h2 className="tabs__heading">Your schedules</h2>
+      <Tooltip text="New schedule" className="tabs__new-anchor">
         <button type="button" className="tabs__new" onClick={onCreate} aria-label="New schedule">
           <Icon name="add" />
+          <span className="tabs__new-label">New schedule</span>
         </button>
       </Tooltip>
-      <div ref={scrollerRef} className="tabs__scroller" role="tablist" aria-label="Schedule versions" onKeyDown={onKeyDown}>
+      <div
+        ref={scrollerRef}
+        className="tabs__scroller"
+        role="tablist"
+        aria-label="Schedule versions"
+        aria-orientation={vertical ? 'vertical' : undefined}
+        onKeyDown={onKeyDown}
+      >
         {schedules.map((schedule) => {
           const selected = schedule.id === activeId;
           return (

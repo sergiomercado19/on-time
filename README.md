@@ -85,6 +85,7 @@ BASE_PATH=/on-time/ npm run build && npx vite preview --base /on-time/
 - **Swipe to delete** — on touch devices rows have no ✕ button (it sat next to the minutes field and caused mis-taps);
   swipe a row left to reveal **Delete**, and tap anywhere else to close it.
 - **Schedule versions** — tab bar with create, inline rename, 1-tap duplicate, and delete.
+- **Desktop workspace** — a schedule sidebar, activity list, and summary and target panels; the touch layout remains unchanged.
 - **Summary banner** — start time, total duration, and a **Remind me** button that exports an `.ics` calendar reminder.
   For morning targets (midnight to before noon) it also shows when to go to sleep: start time minus the recommended sleep.
 - **Live Now** — checks the clock every 15 s and highlights the step in progress.
