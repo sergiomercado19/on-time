@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { flushSync } from 'react-dom';
 import { AnchorRow } from './components/AnchorRow/AnchorRow';
 import { BottomBar } from './components/BottomBar/BottomBar';
 import { ConfirmDialog } from './components/ConfirmDialog/ConfirmDialog';
@@ -36,6 +37,7 @@ export default function App() {
   const [autoFocusStepId, setAutoFocusStepId] = useState<string | null>(null);
 
   const footerRef = useRef<HTMLElement>(null);
+  const scheduleNameRef = useRef<HTMLInputElement>(null);
   const [footerHeight, setFooterHeight] = useState(0);
   useEffect(() => {
     const footer = footerRef.current;
@@ -119,7 +121,9 @@ export default function App() {
           activeId={active.id}
           onSelect={actions.selectSchedule}
           onCreate={() => {
-            actions.createSchedule();
+            flushSync(() => actions.createSchedule());
+            scheduleNameRef.current?.focus();
+            scheduleNameRef.current?.select();
             showToast('New schedule created');
           }}
         />
@@ -128,6 +132,7 @@ export default function App() {
       <main className="app__main" id="schedule-panel" role="tabpanel" aria-label={active.name || 'Schedule'}>
         <ScheduleToolbar
           name={active.name}
+          nameRef={scheduleNameRef}
           canDelete={state.schedules.length > 1}
           onRename={actions.renameSchedule}
           onDuplicate={() => {

@@ -87,7 +87,7 @@ export function useAppState() {
             anchorTime: '09:00',
             steps: [{ id: createId(), label: 'Get ready', durationMins: 15 }],
           };
-          return { ...prev, schedules: [...prev.schedules, schedule], activeScheduleId: schedule.id };
+          return { ...prev, schedules: [schedule, ...prev.schedules], activeScheduleId: schedule.id };
         });
       },
       duplicateSchedule(id: string) {
