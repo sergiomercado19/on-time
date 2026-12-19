@@ -80,6 +80,7 @@ BASE_PATH=/on-time/ npm run build && npx vite preview --base /on-time/
   from the pinned anchor time. Times wrap with `((mins % 1440) + 1440) % 1440`, so schedules can cross midnight.
 - **3-column table** — 12-hour start time with drag handle, inline-editable activity name, and a numeric
   duration field (`inputMode="numeric"`, no spinners) with floating `−5m / +5m / +10m` chips while focused.
+  When the on-screen keyboard covers the page, the activity panel scrolls to keep the minutes field visible.
 - **Drag-and-drop** reordering via `@dnd-kit` (pointer, touch, and keyboard sensors).
 - **Swipe to delete** — on touch devices rows have no ✕ button (it sat next to the minutes field and caused mis-taps);
   swipe a row left to reveal **Delete**, and tap anywhere else to close it.

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { flushSync } from 'react-dom';
 import { AnchorRow } from './components/AnchorRow/AnchorRow';
 import { BottomBar } from './components/BottomBar/BottomBar';
@@ -97,9 +97,24 @@ export default function App() {
   // Toasts sit just above the on-screen keyboard (iOS) or above the pinned footer otherwise.
   const toastBottom = keyboardInset > 0 ? keyboardInset : footerHeight;
   const focusedStillExists = focusedDurationId !== null && active.steps.some((s) => s.id === focusedDurationId);
+  const editingDurationWithKeyboard = focusedStillExists && keyboardInset > 0;
+
+  useLayoutEffect(() => {
+    if (!editingDurationWithKeyboard || !focusedDurationId) return;
+    const field = document.querySelector<HTMLElement>(`[data-duration-for="${CSS.escape(focusedDurationId)}"]`);
+    if (field && field === document.activeElement) field.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [editingDurationWithKeyboard, focusedDurationId, keyboardInset]);
 
   return (
-    <div className="app" style={{ '--toast-bottom': `${toastBottom}px` } as CSSProperties}>
+    <div
+      className={`app${editingDurationWithKeyboard ? ' app--keyboard-edit' : ''}`}
+      style={
+        {
+          '--toast-bottom': `${toastBottom}px`,
+          '--keyboard-bottom': `${window.innerHeight - keyboardInset}px`,
+        } as CSSProperties
+      }
+    >
       <header className="app__header">
         <div className="app__brand">
           <Logo />

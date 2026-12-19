@@ -89,6 +89,31 @@
   }
 }
 
+/* Leave the panel scrollable above the iOS keyboard, without the footer consuming the remaining space. */
+.app--keyboard-edit {
+  height: var(--keyboard-bottom);
+}
+
+.app--keyboard-edit .app__main {
+  display: block;
+  padding-bottom: var(--space-6);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.app--keyboard-edit .table__scroll {
+  overflow: visible;
+  padding-bottom: 0;
+}
+
+.app--keyboard-edit .row__duration {
+  scroll-margin-block: var(--space-2);
+}
+
+.app--keyboard-edit .app__footer {
+  display: none;
+}
+
 .app__footer {
   flex: none;
   display: flex;
