@@ -16,7 +16,7 @@ const meta = {
           'step); **Done** just closes it.\n\n' +
           '- **Appearance**: colour palette, light/dark theme, and 12- or 24-hour time.\n' +
           '- **Steps**: the default duration for new steps and the three quick-adjust chip amounts.\n' +
-          '- **Reminders**: how early the “Remind me” calendar alert fires.\n' +
+          '- **Reminders**: how early the “Calendar” alert fires.\n' +
           '- **Sleep**: recommended sleep (6–10 h, default 8 h), used for the bedtime on morning targets.\n' +
           '- **Data**: export a JSON backup, import one (after confirming), or reset all schedules.\n\n' +
           'In this story the settings live in the story’s args, so the Appearance options don’t restyle ' +

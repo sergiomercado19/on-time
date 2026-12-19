@@ -12,7 +12,7 @@ const meta = {
         component:
           'The answer to “when do I need to start?”. Shows the first step’s start time, the total duration and the ' +
           'target. For morning targets (midnight to before noon) it also shows a **Sleep by** time: the start time ' +
-          'minus the recommended sleep from Settings. **Remind me** downloads an `.ics` calendar reminder for the start time.\n\n' +
+          'minus the recommended sleep from Settings. **Calendar** downloads an `.ics` calendar reminder for the start time.\n\n' +
           'Times are minutes from midnight (0–1439); `anchorTime` is `"HH:mm"`.',
       },
     },

@@ -185,7 +185,7 @@ function SettingsBody({ settings, state, onClose, onChange, onImport, onReset, o
 
         <Section title="Reminders">
           <label className="settings__row">
-            <span className="settings__label">“Remind me” alert</span>
+            <span className="settings__label">“Calendar” alert</span>
             <span className="settings__select-wrap">
               <select
                 className="settings__select"

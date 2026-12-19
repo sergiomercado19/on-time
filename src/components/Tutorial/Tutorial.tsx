@@ -48,7 +48,7 @@ const STEPS: TourStep[] = [
   {
     target: '[data-tour="summary"]',
     title: 'Know when to start',
-    text: 'Your start time and total duration are always shown here. Use Remind me to add a calendar alert for your start time.',
+    text: 'Your start time and total duration are always shown here. Use Calendar to add a calendar alert for your start time.',
   },
   {
     target: '[data-tour="tabs"]',

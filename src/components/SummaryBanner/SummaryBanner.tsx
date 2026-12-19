@@ -58,8 +58,8 @@ export function SummaryBanner({
         )}
         <Tooltip text="Add a reminder for your start time to your calendar">
           <button type="button" className="summary__btn" onClick={onExportIcs}>
-            <Icon name="alarm_add" />
-            <span>Remind me</span>
+            <Icon name="calendar_month" />
+            <span>Calendar</span>
           </button>
         </Tooltip>
       </div>

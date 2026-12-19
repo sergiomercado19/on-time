@@ -55,7 +55,7 @@ Run `npm run storybook` and open http://localhost:6006.
 | [ScheduleToolbar](src/components/ScheduleToolbar/stories/ScheduleToolbar.stories.tsx) | Rename, duplicate and delete the current schedule | Default, Only Schedule, Untitled |
 | [SettingsDialog](src/components/SettingsDialog/stories/SettingsDialog.stories.tsx) | All settings, from appearance to backups | Default, Customised |
 | [StepRow](src/components/StepRow/stories/StepRow.stories.tsx) | One activity row, including swipe-to-delete on touch devices | Default, Live, Swipe To Delete, Twenty Four Hour, Unnamed |
-| [SummaryBanner](src/components/SummaryBanner/stories/SummaryBanner.stories.tsx) | Start time, total, bedtime and **Remind me** | Morning Target, Evening Target, Twenty Four Hour, No Steps |
+| [SummaryBanner](src/components/SummaryBanner/stories/SummaryBanner.stories.tsx) | Start time, total, bedtime and **Calendar** | Morning Target, Evening Target, Twenty Four Hour, No Steps |
 | [Toast](src/components/Toast/stories/Toast.stories.tsx) | Brief confirmations, optionally with Undo | Message, With Action, Interactive |
 | [Tooltip](src/components/Tooltip/stories/Tooltip.stories.tsx) | Accessible hover and focus tooltips | Default, Descriptive, Disabled Trigger |
 | [Tutorial](src/components/Tutorial/stories/Tutorial.stories.tsx) | The first-run tour, over the full app or on its own | Over The App, Standalone |
@@ -87,7 +87,7 @@ BASE_PATH=/on-time/ npm run build && npx vite preview --base /on-time/
   swipe a row left to reveal **Delete**, and tap anywhere else to close it.
 - **Schedule versions** — tab bar with create, inline rename, 1-tap duplicate, and delete.
 - **Desktop workspace** — a schedule sidebar, activity list, and summary and target panels; the touch layout remains unchanged.
-- **Summary banner** — start time, total duration, and a **Remind me** button that exports an `.ics` calendar reminder.
+- **Summary banner** — start time, total duration, and a **Calendar** button that exports an `.ics` calendar reminder.
   For morning targets (midnight to before noon) it also shows when to go to sleep: start time minus the recommended sleep.
 - **iPhone alarms** — **Alarms** (iOS only) lists the next start time of each activity. **Set alarms** opens the
   **OnTime Alarms** shortcut through a `shortcuts://run-shortcut` link, passing the activities as JSON. For each

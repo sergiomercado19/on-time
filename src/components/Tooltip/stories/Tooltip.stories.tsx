@@ -41,7 +41,7 @@ export const Descriptive: Story = {
     text: 'Add a reminder for your start time to your calendar',
     children: (
       <button type="button" className="btn btn--primary">
-        Remind me
+        Calendar
       </button>
     ),
   },
