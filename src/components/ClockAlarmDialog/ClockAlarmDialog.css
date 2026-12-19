@@ -1,0 +1,24 @@
+.clock-alarm-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clock-alarm-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.clock-alarm-list li span {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.clock-alarm-list time {
+  flex: none;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}

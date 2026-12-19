@@ -61,3 +61,5 @@ export const TwentyFourHour: Story = { args: { timeFormat: '24h' } };
 export const NoSteps: Story = {
   args: { startMins: null, bedtimeMins: bedtimeMins('08:00', null, 8 * 60), totalMins: 0 },
 };
+
+export const IPhoneAlarmPreview: Story = { args: { onPreviewClockAlarms: fn() } };

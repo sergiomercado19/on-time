@@ -44,6 +44,7 @@ Run `npm run storybook` and open http://localhost:6006.
 | --- | --- | --- |
 | [AnchorRow](src/components/AnchorRow/stories/AnchorRow.stories.tsx) | Target time and goal fields; the time follows the 12/24-hour setting | Twelve Hour, Twenty Four Hour, Empty Goal |
 | [BottomBar](src/components/BottomBar/stories/BottomBar.stories.tsx) | The **Add Step** button | Default |
+| [ClockAlarmDialog](src/components/ClockAlarmDialog/stories/ClockAlarmDialog.stories.tsx) | Activity alarm times and the **Set alarms** handoff to Shortcuts | Set Alarms, Preview Only, No Activities |
 | [ConfirmDialog](src/components/ConfirmDialog/stories/ConfirmDialog.stories.tsx) | Confirmation before destructive actions | Delete Schedule, Replace Data |
 | [Icon](src/components/icons/stories/icons.stories.tsx) | The embedded Material Symbols icons | Default, Gallery |
 | [Logo](src/components/Logo/stories/Logo.stories.tsx) | The OnTime mark, following the palette and theme | Default, Large, Sizes |
@@ -88,6 +89,12 @@ BASE_PATH=/on-time/ npm run build && npx vite preview --base /on-time/
 - **Desktop workspace** — a schedule sidebar, activity list, and summary and target panels; the touch layout remains unchanged.
 - **Summary banner** — start time, total duration, and a **Remind me** button that exports an `.ics` calendar reminder.
   For morning targets (midnight to before noon) it also shows when to go to sleep: start time minus the recommended sleep.
+- **iPhone alarms** — **Alarms** (iOS only) lists the next start time of each activity. **Set alarms** opens the
+  **OnTime Alarms** shortcut through a `shortcuts://run-shortcut` link, passing the activities as JSON. For each
+  activity the shortcut turns on a matching one-time Clock alarm or creates one, and leaves repeating alarms alone.
+  The shortcut must be installed under that exact name. OnTime re-checks the times when you tap the button, and
+  blocks days with a daylight-saving change or alarms that would ring before their activity. The shortcut stops if
+  the time or time zone changed after the handoff; alarms it already set stay set.
 - **Live Now** — checks the clock every 15 s and highlights the step in progress.
 - **Settings** (gear, top right) — colour palette (Noir / Rosé / Azure), theme (System / Light / Dark), 12- or 24-hour time, default step duration,
   quick-adjust chip amounts, reminder alert lead time, recommended sleep (6–10 h, default 8 h), and backup export / import / reset.

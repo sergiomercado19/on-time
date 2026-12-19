@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { flushSync } from 'react-dom';
 import { AnchorRow } from './components/AnchorRow/AnchorRow';
 import { BottomBar } from './components/BottomBar/BottomBar';
+import { ClockAlarmDialog } from './components/ClockAlarmDialog/ClockAlarmDialog';
 import { ConfirmDialog } from './components/ConfirmDialog/ConfirmDialog';
 import { QuickAdjustChips } from './components/QuickAdjustChips/QuickAdjustChips';
 import { SettingsDialog } from './components/SettingsDialog/SettingsDialog';
@@ -20,10 +21,17 @@ import { useNowMinutes } from './hooks/useNow';
 import { useSettings } from './hooks/useSettings';
 import { useToast } from './hooks/useToast';
 import { downloadIcs } from './utils/ics';
+import {
+  CLOCK_ALARM_SHORTCUT_NAME,
+  clockAlarmShortcutUrl,
+  planClockAlarms,
+  sameClockAlarms,
+  type ClockAlarmPlan,
+} from './utils/clockAlarms';
 import { bedtimeMins, computeStartTimes, findLiveStepIndex, totalDuration } from './utils/time';
 import './App.css';
 
-type DialogName = 'delete-schedule' | 'settings' | null;
+type DialogName = 'delete-schedule' | 'settings' | 'clock-alarms' | null;
 
 export default function App() {
   const { state, active, actions } = useAppState();
@@ -33,6 +41,7 @@ export default function App() {
   const { toast, show: showToast, dismiss: dismissToast } = useToast();
 
   const [dialog, setDialog] = useState<DialogName>(null);
+  const [alarmPlan, setAlarmPlan] = useState<ClockAlarmPlan | null>(null);
   const [focusedDurationId, setFocusedDurationId] = useState<string | null>(null);
   const [autoFocusStepId, setAutoFocusStepId] = useState<string | null>(null);
 
@@ -60,6 +69,24 @@ export default function App() {
   useEffect(() => {
     if (autoFocusStepId) setAutoFocusStepId(null);
   }, [autoFocusStepId]);
+
+  const handleSetClockAlarms = () => {
+    const now = new Date();
+    const fresh = planClockAlarms(active, now);
+    // Only hand off the exact alarms the user reviewed; otherwise show the new plan instead.
+    if (!fresh.ok || !alarmPlan || !sameClockAlarms(alarmPlan, fresh)) {
+      setAlarmPlan(fresh);
+      showToast('Alarm times changed. Check the updated list, then try again.');
+      return;
+    }
+    try {
+      window.location.href = clockAlarmShortcutUrl(fresh, CLOCK_ALARM_SHORTCUT_NAME, now);
+      setDialog(null);
+    } catch (error) {
+      setAlarmPlan(planClockAlarms(active));
+      showToast(error instanceof Error ? error.message : 'Could not open Shortcuts. Try again.');
+    }
+  };
 
   const handleExportIcs = () => {
     downloadIcs(active, { leadMins: settings.reminderLeadMins, timeFormat: settings.timeFormat });
@@ -164,6 +191,10 @@ export default function App() {
           anchorTime={active.anchorTime}
           timeFormat={settings.timeFormat}
           onExportIcs={handleExportIcs}
+          onPreviewClockAlarms={document.documentElement.dataset.platform === 'ios' ? () => {
+            setAlarmPlan(planClockAlarms(active));
+            setDialog('clock-alarms');
+          } : undefined}
         />
         <ScheduleTable
           steps={active.steps}
@@ -218,6 +249,15 @@ export default function App() {
         }}
         onReset={actions.resetData}
         onNotify={showToast}
+      />
+
+      <ClockAlarmDialog
+        open={dialog === 'clock-alarms'}
+        plan={alarmPlan}
+        timeFormat={settings.timeFormat}
+        shortcutName={CLOCK_ALARM_SHORTCUT_NAME}
+        onClose={() => setDialog(null)}
+        onSetAlarms={handleSetClockAlarms}
       />
 
       <Toast toast={toast} onDismiss={dismissToast} />

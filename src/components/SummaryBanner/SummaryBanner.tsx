@@ -12,6 +12,7 @@ interface SummaryBannerProps {
   anchorTime: string;
   timeFormat: TimeFormat;
   onExportIcs: () => void;
+  onPreviewClockAlarms?: () => void;
 }
 
 export function SummaryBanner({
@@ -22,6 +23,7 @@ export function SummaryBanner({
   anchorTime,
   timeFormat,
   onExportIcs,
+  onPreviewClockAlarms,
 }: SummaryBannerProps) {
   const anchorText = formatTime(parseHHmm(anchorTime), timeFormat);
   const startText = startMins === null ? anchorText : formatTime(startMins, timeFormat);
@@ -46,6 +48,14 @@ export function SummaryBanner({
         </p>
       </div>
       <div className="summary__actions">
+        {onPreviewClockAlarms && (
+          <Tooltip text="Preview activity start times for iPhone alarms">
+            <button type="button" className="summary__btn" onClick={onPreviewClockAlarms}>
+              <Icon name="alarm_add" />
+              <span>Alarms</span>
+            </button>
+          </Tooltip>
+        )}
         <Tooltip text="Add a reminder for your start time to your calendar">
           <button type="button" className="summary__btn" onClick={onExportIcs}>
             <Icon name="alarm_add" />
