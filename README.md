@@ -87,6 +87,8 @@ BASE_PATH=/on-time/ npm run build && npx vite preview --base /on-time/
   swipe a row left to reveal **Delete**, and tap anywhere else to close it.
 - **Schedule versions** — tab bar with create, inline rename, 1-tap duplicate, and delete.
 - **Desktop workspace** — a schedule sidebar, activity list, and summary and target panels; the touch layout remains unchanged.
+- **Tablet layout** — from 640 px wide (and on touch tablets of any width) the app fills the screen with wider gutters,
+  a larger summary, Target and **Add Step** on one row, and Settings as a centred card.
 - **Summary banner** — start time, total duration, and a **Calendar** button that exports an `.ics` calendar reminder.
   For morning targets (midnight to before noon) it also shows when to go to sleep: start time minus the recommended sleep.
 - **iPhone alarms** — **Alarms** (iOS only) lists the next start time of each activity. **Set alarms** opens the

@@ -125,6 +125,88 @@
   background: var(--bg-primary);
 }
 
+/* Tablets and narrow desktop windows: full width with wider gutters instead of a centred phone column.
+   The desktop block below overrides every property set here. */
+@media (min-width: 640px) and (min-height: 600px) {
+  .app {
+    --gutter: 1.5rem;
+    max-width: none;
+  }
+
+  .app__brand {
+    padding: var(--space-4) var(--gutter) 0;
+  }
+
+  .app__header .tabs {
+    padding-inline: var(--gutter);
+  }
+
+  .app__main {
+    padding-top: var(--space-4);
+  }
+
+  .app__main .toolbar {
+    padding: 0 var(--gutter) var(--space-3);
+  }
+
+  .app__main .toolbar__name {
+    font-size: 1.25rem;
+  }
+
+  .app__main .summary {
+    gap: var(--space-4);
+    margin: 0 var(--gutter) var(--space-4);
+    padding: 1.25rem 1.5rem;
+  }
+
+  .app__main .summary__time {
+    font-size: 2.25rem;
+  }
+
+  .app__main .summary__btn {
+    flex-direction: row;
+    gap: var(--space-2);
+    font-size: 0.875rem;
+  }
+
+  .app__main .table {
+    padding: 0 var(--gutter);
+  }
+
+  .app__main .table__scroll {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+
+  /* Target and Add Step share one row so the list keeps more of the height. */
+  .app__footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+  }
+
+  .app .modal--fullscreen {
+    width: min(44rem, calc(100% - 3rem));
+    height: min(50rem, calc(100% - 3rem));
+    margin: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app .modal--fullscreen[open] {
+    animation-name: modal-in;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .app .modal--fullscreen[open] {
+      animation-name: fade-in;
+    }
+  }
+}
+
 /* Keep this query in sync with DESKTOP_QUERY in useMediaQuery.ts. */
 @media (min-width: 960px) and (min-height: 600px) and (hover: hover) and (pointer: fine) {
   @supports (grid-template-rows: subgrid) {
@@ -353,6 +435,7 @@
     .app__footer {
       grid-column: 3;
       grid-row: 3;
+      display: flex;
       align-self: start;
       max-height: calc(100% - 1rem);
       gap: 1rem;
