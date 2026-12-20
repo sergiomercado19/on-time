@@ -9,6 +9,7 @@ const meta = {
     open: true,
     timeFormat: '12h',
     shortcutName: 'OnTime Alarms',
+    shortcutInstallUrl: 'https://www.icloud.com/shortcuts/5e8e6213a98f402f88a3be5ffecb6bc2',
     onClose: fn(),
     onSetAlarms: fn(),
     plan: {

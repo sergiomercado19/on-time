@@ -92,7 +92,8 @@ BASE_PATH=/on-time/ npm run build && npx vite preview --base /on-time/
 - **iPhone alarms** — **Alarms** (iOS only) lists the next start time of each activity. **Set alarms** opens the
   **OnTime Alarms** shortcut through a `shortcuts://run-shortcut` link, passing the activities as JSON. For each
   activity the shortcut turns on a matching one-time Clock alarm or creates one, and leaves repeating alarms alone.
-  The shortcut must be installed under that exact name. OnTime re-checks the times when you tap the button, and
+  **Install Shortcut** in the same dialog opens the shared iCloud link; it is always shown because a web page can't
+  tell whether a shortcut is installed. The shortcut must keep that exact name. OnTime re-checks the times when you tap the button, and
   blocks days with a daylight-saving change or alarms that would ring before their activity. The shortcut stops if
   the time or time zone changed after the handoff; alarms it already set stay set.
 - **Live Now** — checks the clock every 15 s and highlights the step in progress.

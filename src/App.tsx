@@ -24,6 +24,7 @@ import { downloadIcs } from './utils/ics';
 import {
   CLOCK_ALARM_SHORTCUT_NAME,
   clockAlarmShortcutUrl,
+  CLOCK_ALARM_SHORTCUT_INSTALL_URL,
   planClockAlarms,
   sameClockAlarms,
   type ClockAlarmPlan,
@@ -256,6 +257,7 @@ export default function App() {
         plan={alarmPlan}
         timeFormat={settings.timeFormat}
         shortcutName={CLOCK_ALARM_SHORTCUT_NAME}
+        shortcutInstallUrl={CLOCK_ALARM_SHORTCUT_INSTALL_URL}
         onClose={() => setDialog(null)}
         onSetAlarms={handleSetClockAlarms}
       />

@@ -17,6 +17,18 @@
   white-space: pre-wrap;
 }
 
+.clock-alarm-actions {
+  flex-wrap: wrap;
+}
+
+.clock-alarm-install {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: auto;
+  text-decoration: none;
+}
+
 .clock-alarm-list time {
   flex: none;
   color: var(--text-secondary);

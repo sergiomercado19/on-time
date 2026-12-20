@@ -3,6 +3,7 @@ import { computeStartTimes, MINUTES_PER_DAY } from './time';
 
 /** The companion shortcut must be installed in the Shortcuts app under exactly this name. */
 export const CLOCK_ALARM_SHORTCUT_NAME = 'OnTime Alarms';
+export const CLOCK_ALARM_SHORTCUT_INSTALL_URL = 'https://www.icloud.com/shortcuts/5e8e6213a98f402f88a3be5ffecb6bc2';
 
 export interface ClockAlarm {
   label: string;

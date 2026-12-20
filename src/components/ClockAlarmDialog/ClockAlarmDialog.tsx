@@ -8,6 +8,8 @@ interface ClockAlarmDialogProps {
   plan: ClockAlarmPlan | null;
   timeFormat: TimeFormat;
   shortcutName: string;
+  /** iCloud link that adds the companion shortcut; shown every time because a web page can't detect it. */
+  shortcutInstallUrl?: string;
   onClose: () => void;
   /** Opens the companion shortcut to set the planned alarms; omit to show a preview only. */
   onSetAlarms?: () => void;
@@ -36,7 +38,9 @@ function planError(plan: Extract<ClockAlarmPlan, { ok: false }>, timeFormat: Tim
   }
 }
 
-export function ClockAlarmDialog({ open, plan, timeFormat, shortcutName, onClose, onSetAlarms }: ClockAlarmDialogProps) {
+export function ClockAlarmDialog({
+  open, plan, timeFormat, shortcutName, shortcutInstallUrl, onClose, onSetAlarms,
+}: ClockAlarmDialogProps) {
   const canSet = Boolean(plan?.ok && onSetAlarms);
   return (
     <Modal open={open} onClose={onClose} labelledBy="clock-alarm-title">
@@ -45,7 +49,8 @@ export function ClockAlarmDialog({ open, plan, timeFormat, shortcutName, onClose
         {canSet ? (
           <p className="modal__text">
             <strong>Set alarms</strong> opens the “{shortcutName}” shortcut, which creates or turns on a one-time Clock
-            alarm for each activity. Install that shortcut first. Repeating alarms are left alone.
+            alarm for each activity. {shortcutInstallUrl ? <>The first time, tap <strong>Install Shortcut</strong> and add it.</> : 'Install that shortcut first.'}{' '}
+            Repeating alarms are left alone.
           </p>
         ) : (
           <p className="modal__text">Preview only. No alarms have been changed.</p>
@@ -65,7 +70,12 @@ export function ClockAlarmDialog({ open, plan, timeFormat, shortcutName, onClose
         ) : plan ? (
           <p className="modal__text">{planError(plan, timeFormat)}</p>
         ) : null}
-        <div className="modal__actions">
+        <div className="modal__actions clock-alarm-actions">
+          {shortcutInstallUrl && (
+            <a className="btn btn--ghost clock-alarm-install" href={shortcutInstallUrl} target="_blank" rel="noopener noreferrer">
+              Install Shortcut
+            </a>
+          )}
           <button type="button" className="btn btn--ghost" onClick={onClose} data-autofocus>
             {canSet ? 'Cancel' : 'Done'}
           </button>
