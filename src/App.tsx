@@ -163,6 +163,7 @@ export default function App() {
           schedules={state.schedules}
           activeId={active.id}
           onSelect={actions.selectSchedule}
+          onMove={actions.moveSchedule}
           onCreate={() => {
             flushSync(() => actions.createSchedule());
             scheduleNameRef.current?.focus();

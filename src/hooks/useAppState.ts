@@ -49,6 +49,17 @@ function uniqueName(base: string, taken: string[]): string {
   return `${base} (${n})`;
 }
 
+/** Moves a schedule to `toIndex` (clamped to the list); the active schedule stays selected. */
+export function moveSchedule(state: AppState, id: string, toIndex: number): AppState {
+  const from = state.schedules.findIndex((s) => s.id === id);
+  const to = Math.max(0, Math.min(state.schedules.length - 1, toIndex));
+  if (from === -1 || from === to) return state;
+  const schedules = [...state.schedules];
+  const [moved] = schedules.splice(from, 1);
+  schedules.splice(to, 0, moved);
+  return { ...state, schedules };
+}
+
 export function useAppState() {
   const [state, setState] = useLocalStorage<AppState>(STORAGE_KEY, createInitialState, isAppState);
 
@@ -118,6 +129,9 @@ export function useAppState() {
       },
       renameSchedule(name: string) {
         updateActive((s) => ({ ...s, name }));
+      },
+      moveSchedule(id: string, toIndex: number) {
+        setState((prev) => moveSchedule(prev, id, toIndex));
       },
       setAnchor(patch: Partial<Pick<ScheduleVersion, 'anchorLabel' | 'anchorTime'>>) {
         updateActive((s) => ({ ...s, ...patch }));

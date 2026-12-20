@@ -53,7 +53,7 @@ const STEPS: TourStep[] = [
   {
     target: '[data-tour="tabs"]',
     title: 'Keep several schedules',
-    text: 'Save different versions, like a late start or a gym day, and switch between them here. The + button creates a new one.',
+    text: 'Save different versions, like a late start or a gym day, and switch between them here. The + button creates a new one. Drag a schedule to reorder it, or press and hold it first on a touch screen.',
   },
   {
     target: '[data-tour="toolbar"]',

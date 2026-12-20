@@ -15,11 +15,12 @@ const meta = {
         component:
           'Switches between saved schedule versions, such as a late start or a gym day. The tab list scrolls ' +
           'sideways and keeps the selected tab in view. It follows the ARIA tabs pattern: **←/→**, **Home** and ' +
-          '**End** move between tabs. The **+** button creates a new schedule.',
+          '**End** move between tabs. The **+** button creates a new schedule. Drag a tab to reorder it (press and ' +
+          'hold first on touch screens), or press **Alt/Option + ←/→** to move the selected one.',
       },
     },
   },
-  args: { schedules, activeId: schedules[0].id, onSelect: fn(), onCreate: fn() },
+  args: { schedules, activeId: schedules[0].id, onSelect: fn(), onCreate: fn(), onMove: fn() },
   argTypes: {
     activeId: { control: 'select', options: schedules.map((s) => s.id) },
   },
@@ -32,6 +33,12 @@ const meta = {
           onSelect={(id) => {
             args.onSelect(id);
             updateArgs({ activeId: id });
+          }}
+          onMove={(id, toIndex) => {
+            args.onMove?.(id, toIndex);
+            const next = args.schedules.filter((s) => s.id !== id);
+            next.splice(toIndex, 0, args.schedules.find((s) => s.id === id)!);
+            updateArgs({ schedules: next });
           }}
         />
       </div>

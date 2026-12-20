@@ -25,6 +25,11 @@
   display: none;
 }
 
+/* Tabs shift while one is dragged; snapping would make the bar jump to re-align them. */
+.tabs__scroller--dragging {
+  scroll-snap-type: none;
+}
+
 .tabs__tab {
   flex: none;
   min-height: 2.5rem;
@@ -45,6 +50,29 @@
   border-color: var(--accent-color);
   background: var(--accent-color);
   color: var(--accent-contrast);
+}
+
+/* A long press starts a drag on touch; stop iOS from selecting the label or opening its callout instead. */
+.tabs__tab--sortable {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.tabs__tab--dragging {
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--shadow-lg);
+  cursor: grabbing;
+}
+
+.tabs__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .tabs__new {

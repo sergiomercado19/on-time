@@ -51,7 +51,7 @@ Run `npm run storybook` and open http://localhost:6006.
 | [Modal](src/components/Modal/stories/Modal.stories.tsx) | The native `<dialog>` every dialog is built on | Center, Fullscreen |
 | [QuickAdjustChips](src/components/QuickAdjustChips/stories/QuickAdjustChips.stories.tsx) | One-tap duration chips floating above a minutes field | Default, Custom Amounts |
 | [ScheduleTable](src/components/ScheduleTable/stories/ScheduleTable.stories.tsx) | The activity list with reverse-time maths and drag-to-reorder | Default, With Live Step, Twenty Four Hour, Empty |
-| [ScheduleTabs](src/components/ScheduleTabs/stories/ScheduleTabs.stories.tsx) | Switching between schedule versions | Default, Single Schedule, Untitled Schedule |
+| [ScheduleTabs](src/components/ScheduleTabs/stories/ScheduleTabs.stories.tsx) | Switching between and reordering schedule versions | Default, Single Schedule, Untitled Schedule |
 | [ScheduleToolbar](src/components/ScheduleToolbar/stories/ScheduleToolbar.stories.tsx) | Rename, duplicate and delete the current schedule | Default, Only Schedule, Untitled |
 | [SettingsDialog](src/components/SettingsDialog/stories/SettingsDialog.stories.tsx) | All settings, from appearance to backups | Default, Customised |
 | [StepRow](src/components/StepRow/stories/StepRow.stories.tsx) | One activity row, including swipe-to-delete on touch devices | Default, Live, Swipe To Delete, Twenty Four Hour, Unnamed |
@@ -85,7 +85,8 @@ BASE_PATH=/on-time/ npm run build && npx vite preview --base /on-time/
 - **Drag-and-drop** reordering via `@dnd-kit` (pointer, touch, and keyboard sensors).
 - **Swipe to delete** — on touch devices rows have no ✕ button (it sat next to the minutes field and caused mis-taps);
   swipe a row left to reveal **Delete**, and tap anywhere else to close it.
-- **Schedule versions** — tab bar with create, inline rename, 1-tap duplicate, and delete.
+- **Schedule versions** — tab bar with create, inline rename, 1-tap duplicate, and delete. Drag a schedule to
+  reorder it (press and hold first on touch screens), or press Alt/Option + arrow keys on the selected tab.
 - **Desktop workspace** — a schedule sidebar, activity list, and summary and target panels; the touch layout remains unchanged.
 - **Tablet layout** — from 640 px wide (and on touch tablets of any width) the app fills the screen with wider gutters,
   a larger summary, Target and **Add Step** on one row, and Settings as a centred card.
