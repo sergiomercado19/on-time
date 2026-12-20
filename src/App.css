@@ -376,7 +376,14 @@
       line-height: 1.5;
     }
 
-    .app__main .summary__actions,
+    /* Equal columns so Alarms and Calendar sit side by side, or Calendar alone fills the row. */
+    .app__main .summary__actions {
+      display: grid;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+      width: 100%;
+    }
+
     .app__main .summary__actions .tooltip-anchor,
     .app__main .summary__btn {
       width: 100%;
@@ -385,6 +392,7 @@
     .app__main .summary__btn {
       flex-direction: row;
       gap: 0.5rem;
+      min-width: 0;
       font-size: 0.875rem;
     }
 
