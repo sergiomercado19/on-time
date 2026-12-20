@@ -14,13 +14,13 @@
   background: var(--surface-card);
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.15;
 }
 
 .bottombar__btn .icon {
-  font-size: 1.25rem;
+  font-size: 1.375rem;
 }
 
 .bottombar__btn--primary {
