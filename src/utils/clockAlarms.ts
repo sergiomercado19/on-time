@@ -75,7 +75,8 @@ export function clockAlarmShortcutUrl(
   url.searchParams.set('name', shortcutName);
   url.searchParams.set('input', 'text');
   url.searchParams.set('text', JSON.stringify({ timeZone: plan.timeZone, alarms }));
-  return url.toString();
+  // Shortcuts interprets "+" literally rather than as a space in query values.
+  return url.toString().replace(/\+/g, '%20');
 }
 
 function nextClockTime(now: Date, minutes: number): Date {

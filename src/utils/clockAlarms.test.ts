@@ -36,9 +36,18 @@ describe('planClockAlarms', () => {
       );
       if (!plan.ok) throw new Error('Expected a valid alarm plan');
 
-      const url = new URL(clockAlarmShortcutUrl(plan, 'OnTime & Alarms', now));
+      const rawUrl = clockAlarmShortcutUrl(plan, 'OnTime & Alarms + More', now);
+      const rawParameters = Object.fromEntries(
+        rawUrl.split('?')[1].split('&').map((parameter) => {
+          const [key, value] = parameter.split('=');
+          return [key, decodeURIComponent(value)];
+        }),
+      );
+      expect(rawParameters.name).toBe('OnTime & Alarms + More');
+      expect(JSON.parse(rawParameters.text).alarms[0].label).toBe('Wake & stretch');
+      const url = new URL(rawUrl);
       expect(`${url.protocol}//${url.host}`).toBe('shortcuts://run-shortcut');
-      expect(url.searchParams.get('name')).toBe('OnTime & Alarms');
+      expect(url.searchParams.get('name')).toBe('OnTime & Alarms + More');
       expect(url.searchParams.get('input')).toBe('text');
       expect(JSON.parse(url.searchParams.get('text')!)).toEqual({
         timeZone: 'Australia/Sydney',
