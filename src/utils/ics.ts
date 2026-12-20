@@ -42,10 +42,7 @@ export function buildIcs(schedule: ScheduleVersion, { now = new Date(), leadMins
   const start = nextStartDate(schedule, now);
   const end = new Date(start.getTime() + totalDuration(schedule.steps) * 60_000);
   const plan = computeStartTimes(schedule.anchorTime, schedule.steps);
-  const description = [
-    ...plan.map((s) => `${formatTime(s.startMins, timeFormat)} — ${s.label} (${s.durationMins}m)`),
-    `${formatTime(parseHHmm(schedule.anchorTime), timeFormat)} — ${schedule.anchorLabel}`,
-  ].join('\n');
+  const description = plan.map((s) => `${formatTime(s.startMins, timeFormat)} — ${s.label}`).join('\n');
 
   const lines = [
     'BEGIN:VCALENDAR',
@@ -57,7 +54,7 @@ export function buildIcs(schedule: ScheduleVersion, { now = new Date(), leadMins
     `DTSTAMP:${toIcsUtc(now)}`,
     `DTSTART:${toIcsLocal(start)}`,
     `DTEND:${toIcsLocal(end)}`,
-    `SUMMARY:${escapeText(`Start: ${schedule.name}`)}`,
+    `SUMMARY:${escapeText(`Getting ready for ${schedule.name.trim() || 'your schedule'}`)}`,
     `DESCRIPTION:${escapeText(description)}`,
     'BEGIN:VALARM',
     'ACTION:DISPLAY',

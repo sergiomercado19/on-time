@@ -83,4 +83,13 @@ describe('buildIcs reminder lead', () => {
     expect(ics).toContain('TRIGGER:-PT15M');
     expect(ics).toContain('DTSTART:20260110T073000');
   });
+
+  it('names the event after the schedule and lists each activity with its start time', () => {
+    const ics = buildIcs(
+      { ...schedule, name: 'Office, early', steps: [step('Wake', 10), step('Leave', 20)] },
+      { now },
+    );
+    expect(ics).toContain('SUMMARY:Getting ready for Office\\, early\r\n');
+    expect(ics).toContain('DESCRIPTION:7:30 AM — Wake\\n7:40 AM — Leave\r\n');
+  });
 });
