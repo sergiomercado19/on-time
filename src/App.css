@@ -393,7 +393,12 @@
       flex-direction: row;
       gap: 0.5rem;
       min-width: 0;
-      font-size: 0.875rem;
+      font-size: 1rem;
+    }
+
+    .app__main .summary__btn .icon,
+    .app__footer .bottombar__btn .icon {
+      font-size: 1.375rem;
     }
 
     .app__main .table {
@@ -474,6 +479,7 @@
 
     .app__footer .bottombar__btn {
       min-height: 3rem;
+      font-size: 1rem;
     }
 
     .app .toast {
